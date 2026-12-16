@@ -139,24 +139,42 @@ function Browser({
   const rows = popular ? items.slice(0, 8) : items;
   return (
     <div className="pinWrap">
-      <div className={catalog ? "pinHero miniHero" : "pinHero"}>
+      <div
+        onPointerMove={(e) => {
+          if (catalog || e.pointerType !== "mouse") return;
+          const el = e.currentTarget,
+            b = el.getBoundingClientRect();
+          el.style.setProperty(
+            "--dx",
+            ((e.clientX - b.left) / b.width - 0.5) * 22 + "px",
+          );
+          el.style.setProperty(
+            "--dy",
+            ((e.clientY - b.top) / b.height - 0.5) * 18 + "px",
+          );
+        }}
+        onPointerLeave={(e) => {
+          e.currentTarget.style.removeProperty("--dx");
+          e.currentTarget.style.removeProperty("--dy");
+        }}
+        className={catalog ? "pinHero miniHero" : "pinHero"}
+      >
         <div>
           <h1>
             {catalog ? (
               "Find a tool"
             ) : (
               <>
-                One place for
+                Your everyday
                 <br />
-                <em>everyday files.</em>
+                <em>file studio.</em>
               </>
             )}
           </h1>
           {!catalog && (
             <p>
-              Free tools for images, PDFs, and text.
-              <br />
-              No sign-up or watermarks.
+              Edit images, merge PDFs and convert files. <br />
+              Free to use, with no sign-up or watermarks.
             </p>
           )}
           <form
