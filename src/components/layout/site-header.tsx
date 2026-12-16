@@ -1,48 +1,55 @@
+"use client";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/constants/site";
-import { GlobalSearch } from "./global-search";
+import { Pin, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
-
-const nav = [
-  ["Tools", "/tools"],
-  ["Categories", "/categories"],
-  ["Blog", "/blog"],
-  ["FAQ", "/faq"],
-];
-
 export function SiteHeader() {
+  const [open, toggle] = useState(false),
+    path = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/15 bg-background/75 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5 font-semibold">
-          <span className="flex size-9 items-center justify-center rounded-xl btn-gold shadow-sm">
-            <Sparkles className="size-4" />
-          </span>
-          <span className="text-base tracking-tight">
-            <span className="text-metallic-gold">{siteConfig.name}</span>
-          </span>
+    <header className="pinBar">
+      <div>
+        <Link href="/" className="pinLogo" onClick={() => toggle(false)}>
+          <i>
+            <Pin size={22} fill="white" />
+          </i>
+          ToolPin
         </Link>
-        <nav className="hidden shrink-0 items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
-          {nav.map(([label, href]) => (
-            <Link key={href} href={href} className="transition hover:text-gold">
-              {label}
+        <nav data-open={open}>
+          {[
+            ["All tools", "/tools"],
+            ["Categories", "/categories"],
+            ["Blog", "/blog"],
+            ["FAQ", "/faq"],
+          ].map(([name, url]) => (
+            <Link
+              key={url}
+              aria-current={path === url ? "page" : undefined}
+              onClick={() => toggle(false)}
+              href={url}
+            >
+              {name}
             </Link>
           ))}
         </nav>
-        <div className="flex min-w-0 flex-1 justify-end px-1 sm:px-2 md:max-w-sm lg:max-w-md">
-          <GlobalSearch />
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          <ThemeToggle />
-          <Button size="sm" asChild className="btn-gold border-0 font-semibold">
-            <Link href="/tools">
-              Start
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </div>
+        <ThemeToggle />
+        <Link
+          href="/tools?category=pinned"
+          onClick={() => toggle(false)}
+          className="pins"
+        >
+          <Pin size={16} />
+          Pinned
+        </Link>
+        <button
+          className="mobileNav"
+          aria-expanded={open}
+          aria-label="Navigation"
+          onClick={() => toggle(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
       </div>
     </header>
   );
