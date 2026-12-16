@@ -130,7 +130,7 @@ export function BackgroundRemover() {
         <label className="inline-flex items-center gap-2 cursor-pointer text-sm">
           <input
             type="checkbox"
-            className="size-4 accent-indigo-600"
+            className="size-4 accent-emerald-600"
             checked={refine}
             onChange={(e) => setRefine(e.target.checked)}
           />
@@ -139,15 +139,15 @@ export function BackgroundRemover() {
       )}
       {!original ? (
         <button
-          className="w-full cursor-pointer rounded-2xl border-2 border-dashed border-indigo-400 bg-indigo-400/5 py-12 hover:bg-indigo-400/10"
+          className="w-full cursor-pointer rounded-2xl border-2 border-dashed border-emerald-400 bg-emerald-400/5 py-12 hover:bg-emerald-400/10"
           onClick={() => input.current?.click()}
         >
-          <UploadCloud size={44} className="mx-auto mb-4 text-indigo-500" />
+          <UploadCloud size={44} className="mx-auto mb-4 text-emerald-500" />
           <strong className="block text-xl">Drop a photo here</strong>
           <span className="block text-sm my-3">
             JPG, PNG or WebP · Up to 20 MB and 24 MP
           </span>
-          <span className="inline-block bg-indigo-600 rounded-full px-6 py-3 text-white font-semibold">
+          <span className="inline-block bg-emerald-800 rounded-full px-6 py-3 text-white font-semibold">
             Choose image
           </span>
         </button>
@@ -180,7 +180,7 @@ export function BackgroundRemover() {
                 />
                 {split > 0 && split < 100 && (
                   <div
-                    className="absolute inset-y-0 border-l-2 border-indigo-600"
+                    className="absolute inset-y-0 border-l-2 border-emerald-600"
                     style={{ left: split + "%" }}
                   />
                 )}
@@ -198,7 +198,7 @@ export function BackgroundRemover() {
               <label className="flex gap-3 items-center text-sm">
                 Cutout
                 <input
-                  className="flex-1 min-w-0 accent-indigo-600"
+                  className="flex-1 min-w-0 accent-emerald-600"
                   type="range"
                   value={split}
                   onChange={(e) => setSplit(+e.target.value)}
@@ -208,7 +208,7 @@ export function BackgroundRemover() {
               </label>
               <div className="flex flex-wrap justify-center gap-3 items-center">
                 <button
-                  className="border rounded-full py-2 px-4 aria-pressed:ring-2 ring-indigo-500"
+                  className="border rounded-full py-2 px-4 aria-pressed:ring-2 ring-emerald-500"
                   aria-pressed={!color}
                   onClick={() => setColor("")}
                 >
@@ -226,7 +226,7 @@ export function BackgroundRemover() {
                 </label>
                 <button
                   onClick={download}
-                  className="bg-indigo-600 text-white rounded-full px-5 py-3 font-semibold cursor-pointer"
+                  className="bg-emerald-800 text-white rounded-full px-5 py-3 font-semibold cursor-pointer"
                 >
                   <Download className="inline mr-2" size={17} />
                   Download PNG

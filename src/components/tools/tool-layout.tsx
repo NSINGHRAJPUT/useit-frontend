@@ -1,3 +1,4 @@
+import { getToolIcon } from "@/lib/tool-icons";
 import Link from "next/link";
 import type { ToolDefinition } from "@toolkit-pro/shared-types";
 import { ArrowRight } from "lucide-react";
@@ -22,6 +23,7 @@ import { RelatedTools } from "./related-tools";
 import { ToolGuide, ToolHowTo, ToolTips } from "./tool-guide";
 
 export function ToolLayout({ tool }: { tool: ToolDefinition }) {
+  const SymbolIcon = getToolIcon(tool);
   const category = categories.find((item) => item.slug === tool.category);
 
   return (
@@ -53,6 +55,7 @@ export function ToolLayout({ tool }: { tool: ToolDefinition }) {
           </BreadcrumbList>
         </Breadcrumb>
         <div className="bench">
+          <i aria-hidden="true"><SymbolIcon size={44} /></i>
           <h1>{tool.name}</h1>
           <p>{tool.description}</p>
           <small>
