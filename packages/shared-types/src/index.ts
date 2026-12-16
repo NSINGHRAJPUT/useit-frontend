@@ -4,6 +4,7 @@ export type ToolCategory = "image" | "pdf" | "document" | "text";
 export type ToolOperation =
   | "convert"
   | "compress"
+  | "remove-background"
   | "resize"
   | "crop"
   | "merge"
