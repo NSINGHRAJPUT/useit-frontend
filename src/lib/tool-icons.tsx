@@ -101,6 +101,7 @@ const slugIcons: Record<string, LucideIcon> = {
 const operationIcons: Record<ToolOperation, LucideIcon> = {
   convert: Wand2,
   compress: Shrink,
+  "remove-background": Scissors,
   resize: ScanLine,
   crop: Crop,
   merge: Merge,
