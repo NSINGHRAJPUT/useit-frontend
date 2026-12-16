@@ -15,12 +15,12 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("theme") as Theme | null;
-      const initial = saved ?? "dark";
+      const initial = saved ?? "light";
       setThemeState(initial);
       document.documentElement.classList.toggle("dark", initial === "dark");
     } catch (err) {
