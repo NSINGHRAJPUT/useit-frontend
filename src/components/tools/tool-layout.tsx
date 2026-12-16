@@ -22,15 +22,11 @@ import { RelatedTools } from "./related-tools";
 import { ToolGuide, ToolHowTo, ToolTips } from "./tool-guide";
 
 export function ToolLayout({ tool }: { tool: ToolDefinition }) {
-  const inputLabel =
-    tool.inputType === "text"
-      ? "Text input"
-      : tool.acceptedFormats.map((item) => item.toUpperCase()).join(", ");
   const category = categories.find((item) => item.slug === tool.category);
 
   return (
     <>
-      <Section className="pb-8">
+      <Section className="pt-7 pb-6">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -44,7 +40,9 @@ export function ToolLayout({ tool }: { tool: ToolDefinition }) {
               <>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbLink href={`/categories/${category.slug}`}>{category.name}</BreadcrumbLink>
+                  <BreadcrumbLink href={`/categories/${category.slug}`}>
+                    {category.name}
+                  </BreadcrumbLink>
                 </BreadcrumbItem>
               </>
             ) : null}
@@ -54,34 +52,20 @@ export function ToolLayout({ tool }: { tool: ToolDefinition }) {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
-          <div>
-            <p className="text-sm font-medium uppercase tracking-wide text-gold">
-              {tool.category} · {tool.operation}
-            </p>
-            <h1 className="mt-2 font-heading text-4xl font-semibold">{tool.seoTitle.replace(/\s+\|\s+ToolPin$/i, "")}</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
-              {tool.intro || tool.description}
-            </p>
-          </div>
-          <div className="space-y-4">
-            <div className="card-premium p-5 text-sm leading-6">
-              <p className="font-semibold">Tool details</p>
-              <p className="mt-3 text-muted-foreground">Input: {inputLabel}</p>
-              <p className="text-muted-foreground">
-                Output: {tool.outputFormat === "same" ? "Same format" : tool.outputFormat.toUpperCase()}
-              </p>
-              <p className="text-muted-foreground">
-                Processing: {tool.processingLocation === "server" ? "Secure temporary server" : "In your browser"}
-              </p>
-              <p className="text-muted-foreground">Price: Free · No watermark</p>
-            </div>
-            <AdSlot slot={ADSENSE_SLOTS.sidebar} format="rectangle" />
-          </div>
+        <div className="bench">
+          <h1>{tool.name}</h1>
+          <p>{tool.description}</p>
+          <small>
+            {tool.processingLocation === "server"
+              ? "Processed on the server"
+              : "Runs in your browser"}{" "}
+            · Free to use
+          </small>
         </div>
       </Section>
-      <Section className="pt-0">
+      <Section className="pt-0 pb-7">
         <CategoryToolPanel tool={tool} />
+        <AdSlot slot={ADSENSE_SLOTS.sidebar} format="rectangle" />
       </Section>
       <Section className="pt-0">
         <AdSlot slot={ADSENSE_SLOTS.afterTool} format="horizontal" />
@@ -114,7 +98,8 @@ export function ToolLayout({ tool }: { tool: ToolDefinition }) {
         <div className="rounded-lg border bg-card p-8 shadow-sm">
           <h2 className="text-2xl font-semibold">Explore more tools</h2>
           <p className="mt-3 text-muted-foreground">
-            Browse every free ToolPin converter, compressor, and formatter from one directory.
+            Browse every free ToolPin converter, compressor, and formatter from
+            one directory.
           </p>
           <Button className="mt-6" asChild>
             <Link href="/tools">

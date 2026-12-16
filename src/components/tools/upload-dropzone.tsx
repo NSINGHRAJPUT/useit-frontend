@@ -72,7 +72,7 @@ export function UploadDropzone({
         hasFiles
           ? "min-h-[112px] border-gold/20 bg-card/50 px-6 py-5 backdrop-blur-sm hover:border-gold/35 hover:bg-gold/5"
           : "min-h-[340px] border-dashed border-gold/25 bg-card/40 p-8 backdrop-blur-md hover:border-gold/45",
-        !hasFiles && "dropzone-shimmer dropzone-ring animate-dropzone-glow",
+        !hasFiles && "pinDrop",
         isDragActive && "scale-[1.01] border-gold/60 bg-gold/10",
         isDragAccept && "border-gold shadow-[0_0_40px_oklch(0.72_0.14_82_/_0.25)]",
         isDragReject && "border-destructive/50 bg-destructive/5",
