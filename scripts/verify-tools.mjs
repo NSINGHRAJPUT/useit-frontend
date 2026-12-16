@@ -29,18 +29,18 @@ async function main() {
   const slugs = loadToolSlugs();
   console.log(`Found ${slugs.length} tool slugs in catalog`);
 
-  if (slugs.length !== 64) {
-    console.error(`Expected 64 tools, found ${slugs.length}`);
+  if (slugs.length !== 65) {
+    console.error(`Expected 65 tools, found ${slugs.length}`);
     process.exit(1);
   }
 
   const serverTools = slugs.filter((s) => SERVER_SET.has(s));
   const clientTools = slugs.filter((s) => !SERVER_SET.has(s));
 
-  console.log(`Client tools: ${clientTools.length} (expected 61)`);
+  console.log(`Client tools: ${clientTools.length} (expected 62)`);
   console.log(`Server tools: ${serverTools.length} (expected 3)`);
 
-  if (clientTools.length !== 61 || serverTools.length !== 3) {
+  if (clientTools.length !== 62 || serverTools.length !== 3) {
     console.error("Tool routing split mismatch");
     process.exit(1);
   }
@@ -53,7 +53,7 @@ async function main() {
   const csv = readFileSync(join(root, "test-fixtures/sample.csv"), "utf8");
   if (csv.trim().split("\n").length < 2) throw new Error("CSV fixture invalid");
 
-  console.log("✓ Tool catalog: 64 tools, 61 client / 3 server");
+  console.log("✓ Tool catalog: 65 tools, 62 client / 3 server");
   console.log("✓ Text fixtures valid");
   console.log("All automated smoke checks passed.");
 }
