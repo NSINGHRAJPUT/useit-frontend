@@ -11,7 +11,7 @@ const SCRIPT_ID = "google-adsense";
  */
 export function AdSenseScript() {
   useEffect(() => {
-    if (!ADSENSE_CLIENT) return;
+    if (process.env.NEXT_PUBLIC_LOCAL_PREVIEW || !ADSENSE_CLIENT) return;
     if (document.getElementById(SCRIPT_ID)) return;
 
     const script = document.createElement("script");

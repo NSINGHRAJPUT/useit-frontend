@@ -40,7 +40,7 @@ export function CookieBanner() {
     emit();
   }, []);
 
-  if (!visible) return null;
+  if (process.env.NEXT_PUBLIC_LOCAL_PREVIEW || !visible) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-gold/20 bg-background/95 px-4 py-4 shadow-[0_-12px_40px_oklch(0.05_0.02_265_/_0.35)] backdrop-blur-md">
