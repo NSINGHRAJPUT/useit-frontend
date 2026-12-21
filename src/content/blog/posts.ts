@@ -1,6 +1,100 @@
 import type { BlogPost } from "@toolkit-pro/shared-types";
 
 export const localBlogPosts: BlogPost[] = [
+
+  {
+    "slug": "cutout-edge-test",
+    "title": "How to spot a background-removal halo before you publish",
+    "excerpt": "Use two solid colours and one comparison pass to tell missing detail from a leftover fringe. Includes a real ToolPin cutout test.",
+    "content": "<p>A white product on a white page can look perfectly cut out even when a strip of the old background still surrounds it. Move that same PNG onto a dark sale banner and the strip becomes obvious. You can catch this before you design the banner.</p>\n<h2>Our test with a white dog on grass</h2>\n<p>While developing <a href=\"/tools/remove-background\">Background Remover</a>, we used a 1546 × 1213 photo of a white dog sitting on grass. The first cutout kept those dimensions and had transparent corners. It also left a dark outline along parts of the coat. Checking the dimensions and transparency alone would have missed the most visible defect.</p>\n<p>The tool estimates the subject on a 320 × 320 working image. It scales that mask back to the original dimensions. At the width of our sample, one column in that small mask covers nearly five columns of the original. A full-size export can still have a coarse boundary.</p>\n<h2>Run a three-view check</h2>\n<ol><li><strong>Start with the original.</strong> Choose a photo with one subject. Leave refinement on and move the comparison slider slowly across a narrow feature, such as an ear, a bag handle or a sleeve. Identify which details actually exist in the source.</li>\n<li><strong>Try a dark background.</strong> Move the slider back to Cutout. Choose a dark blue background. Look along the lightest edges for a pale rim. On a product with a handle, check the opening too.</li>\n<li><strong>Switch to white.</strong> Look for a dark or green fringe where the old background met the subject. On our dog photo the difficult areas were the tail and the line where the coat touched the grass.</li></ol>\n<h2>When to turn refinement off</h2>\n<p>Refinement compares the colours of nearby pixels that clearly belong to the subject or the background. In our test it reduced some dark residue, but fine fur remained imperfect. If you have a beige shirt against a beige wall, there may be too little colour separation to help. Save the first result, choose the original again, turn refinement off and make a second cutout.</p>\n<p>Compare both at the final display size. For a small avatar, a clean silhouette may matter more than a few flyaway hairs. For a catalogue photo, keep the version that preserves the shape of the merchandise. If both remove part of the product, take a new photo against a contrasting sheet.</p>\n<h2>Save the reusable version</h2>\n<p>Choose <strong>Transparent</strong> before downloading. A selected solid colour becomes part of the exported PNG. Put the saved file over a coloured shape in your slide or design editor to check that the corners really are transparent.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Image Tools",
+      "Guides"
+    ],
+    "tags": [
+      "background removal",
+      "edge refinement",
+      "transparent PNG"
+    ],
+    "seoTitle": "How to spot a background-removal halo before you publish",
+    "seoDescription": "Use two solid colours and one comparison pass to tell missing detail from a leftover fringe. Includes a real ToolPin cutout test.",
+    "focusKeyword": "background removal",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T06:00:00.000Z",
+    "updatedAt": "2026-12-21T06:00:00.000Z"
+  },
+  {
+    "slug": "photo-upload-limits",
+    "title": "A photo form asks for 600 × 800 pixels and under 200 KB. What comes first?",
+    "excerpt": "Work through a sample upload rule from the original crop to the final byte count, without stretching the portrait.",
+    "content": "<p>Suppose a form asks for a portrait in JPG format, exactly 600 × 800 pixels, smaller than 200 KB. Your phone gives you a landscape photo measuring 4032 × 3024. You have three separate jobs. Frame the face, meet the pixel dimensions and fit the byte limit. This is an illustrative rule. Follow the actual form if its requirements differ.</p>\n<h2>1. Work out the shape before touching the quality slider</h2>\n<p>The target width divided by height is 600 ÷ 800, or 0.75. Keeping the entire 3024 px height gives you a crop width of 3024 × 0.75 = 2268 px. A centred crop removes (4032 − 2268) ÷ 2 = 882 px from each side.</p>\n<p>Open <a href=\"/tools/crop-image\">Crop Image</a>. Frame a 3:4 portrait. Move the frame towards the face if the subject is off-centre. Keep enough space for the top of the head and the shoulders. If that is impossible, start with another photograph. Squeezing the landscape into a portrait distorts the face.</p>\n<h2>2. Reduce the dimensions once</h2>\n<p>Take the crop to <a href=\"/tools/resize-image\">Resize Image</a>. Set the width to 600 px. With the correct ratio the height should be 800 px. If you see 450 instead, you probably resized the original landscape. Return to the crop.</p>\n<p>Open the saved file’s properties. Check the actual dimensions rather than the size of the preview on screen. If the format is PNG, use <a href=\"/tools/png-to-jpg\">PNG to JPG</a> on an opaque copy. A transparent portrait needs the required background colour first.</p>\n<h2>3. Check the file size before compressing</h2>\n<p>If the JPEG is already 172,000 bytes, stop. If it is 236,000 bytes, use <a href=\"/tools/compress-jpg\">Compress JPG</a> on the resized master. A result of 188,000 bytes leaves a little room under a decimal 200 KB limit. These byte counts illustrate the decision, not promised compression results.</p>\n<p>Make each trial from the same master. Inspect the eyes and edges of glasses at actual size. If the form has a minimum size as well, use the least compression that fits both limits.</p>\n<h2>When the file still fails</h2>\n<p>Check whether the form expects JPG or JPEG as the extension, whether it has a separate signature field and whether the number shown is the size on disk or the actual file length. Keep the original, the cropped master and the final upload in separate files so you can correct one step without repeating the rest.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Image Tools",
+      "Guides"
+    ],
+    "tags": [
+      "photo upload",
+      "resize",
+      "file size"
+    ],
+    "seoTitle": "A photo form asks for 600 × 800 pixels and under 200 KB. What comes first?",
+    "seoDescription": "Work through a sample upload rule from the original crop to the final byte count, without stretching the portrait.",
+    "focusKeyword": "photo upload",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T05:00:00.000Z",
+    "updatedAt": "2026-12-21T05:00:00.000Z"
+  },
+  {
+    "slug": "pdf-page-manifest",
+    "title": "Build a page checklist for a multi-document PDF submission",
+    "excerpt": "A seven-page example shows how to catch a missing certificate, a rotated page and a duplicated scan before sending one attachment.",
+    "content": "<p>A seven-page PDF can contain six different pages and a duplicate. Counting pages is useful, but it will not catch a repeated certificate that has silently replaced another one. A short page checklist makes that mistake much easier to find.</p>\n<h2>Write down the destination pages first</h2>\n<p>Imagine a request for one cover letter, a two-page CV, a degree certificate and a three-page transcript. Before merging, open the four source documents and write down one recognisable detail from each. For practice, use blank sample sheets labelled with the names below.</p>\n<ul><li><strong>Page 1</strong> — cover letter. The last line is the sign-off.</li><li><strong>Pages 2–3</strong> — CV. Page 2 starts with the name and page 3 ends with the final project.</li><li><strong>Page 4</strong> — degree. Check the bottom edge of the seal.</li><li><strong>Pages 5–7</strong> — transcript. Note the first term on each sheet and make sure page 7 includes the final result.</li></ul>\n<h2>Fix individual scans before combining them</h2>\n<p>If your degree is a phone photo, crop out the desk without cutting through the seal, then use <a href=\"/tools/images-to-pdf\">Images to PDF</a>. If the transcript has a blank back between every sheet, inspect those backs for stamps before using <a href=\"/tools/delete-pages-pdf\">Delete PDF Pages</a>. Reopen the shortened transcript and confirm the first term on each page.</p>\n<h2>Use the boundaries as checkpoints</h2>\n<p>In <a href=\"/tools/merge-pdf\">Merge PDF</a>, place the cover, CV, degree and transcript in that order. Open the result and jump directly from page 3 to 4 and then to 5. You should move from the last CV project to the degree seal to the first term. If the transcript starts on page 4, check whether the CV lost a page or the degree was skipped.</p>\n<p>Now compare pages 5, 6 and 7 against the term labels. This is the step that catches the right page count with the wrong content.</p>\n<h2>Make the last check on the file you will send</h2>\n<p>If the attachment exceeds the size limit, try <a href=\"/tools/compress-pdf\">Compress PDF</a> on a copy. Read a small grade and inspect the seal again. Give the final file a distinct name, reopen it from the upload folder and compare the first and last page once more. Keep the separate originals in case the recipient asks for a replacement.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "PDF Tools",
+      "Guides"
+    ],
+    "tags": [
+      "PDF checklist",
+      "page order",
+      "document submission"
+    ],
+    "seoTitle": "Build a page checklist for a multi-document PDF submission",
+    "seoDescription": "A seven-page example shows how to catch a missing certificate, a rotated page and a duplicated scan before sending one attachment.",
+    "focusKeyword": "PDF checklist",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T04:00:00.000Z",
+    "updatedAt": "2026-12-21T04:00:00.000Z"
+  },
+  {
+    "slug": "spreadsheet-round-trip",
+    "title": "Test a CSV import with three rows before moving a whole spreadsheet",
+    "excerpt": "Use a copyable fixture to expose lost leading zeros, split names and missing zero quantities across CSV, JSON and Excel.",
+    "content": "<p>A spreadsheet can look tidy while its contents have changed. A store code of 00123 becomes 123, an item name splits across two columns, or a quantity of zero becomes an empty field. These errors are easy to miss across thousands of rows. Start with three invented records instead.</p>\n<h2>Copy this test file</h2>\n<p>Save these four lines in a plain-text file named <strong>stock-test.csv</strong>, or paste them into <a href=\"/tools/csv-to-json\">CSV to JSON</a>.</p>\n<pre style=\"overflow:auto;padding:1rem\"><code>store,item,qty\n00123,\"Tea, green\",0\n00456,\"12\"\" tray\",7\n00789,Café,</code></pre>\n<p>The first row tests a leading zero, a comma inside a name and a real zero. The second uses two consecutive double quotes to represent one inch mark. The third contains an accented letter and an intentionally missing quantity.</p>\n<h2>Write down the expected result</h2>\n<ul><li>There are three records with three fields each. The header names are store, item and qty.</li><li>The first store code has five characters. Tea, green occupies one field.</li><li>The second item reads 12&quot; tray with one visible quotation mark.</li><li>The last item reads Café. The missing quantity must remain distinguishable from the first row’s zero.</li></ul>\n<h2>Run two separate checks</h2>\n<p>First, inspect the JSON output in <a href=\"/tools/json-formatter\">JSON Formatter</a>. Look at the store value. If the zeros disappeared, the conversion has treated the identifier as a number. Stop before importing the real data. Set the identifier column to text in the source or receiving application and repeat the test.</p>\n<p>Next, pass the records through <a href=\"/tools/json-to-csv\">JSON to CSV</a>. Open the returned CSV in a text editor before opening it in a spreadsheet. If the zeros are present in the text but missing in the sheet, the spreadsheet’s import settings are the likely cause.</p>\n<h2>What counts as a pass?</h2>\n<p>Two CSV files can differ in quoting and line endings while carrying the same values. Compare the fields instead of comparing file sizes. Decide how your destination represents missing quantities before continuing. In a stock count, zero means someone counted and found none. A blank may mean nobody has counted yet.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Document Tools",
+      "Guides"
+    ],
+    "tags": [
+      "CSV",
+      "JSON",
+      "spreadsheet import"
+    ],
+    "seoTitle": "Test a CSV import with three rows before moving a whole spreadsheet",
+    "seoDescription": "Use a copyable fixture to expose lost leading zeros, split names and missing zero quantities across CSV, JSON and Excel.",
+    "focusKeyword": "CSV",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T03:00:00.000Z",
+    "updatedAt": "2026-12-21T03:00:00.000Z"
+  }
+,
   {
     title: "JPG vs PNG vs WebP: When to Use Each Format",
     slug: "jpg-vs-png-vs-webp",
