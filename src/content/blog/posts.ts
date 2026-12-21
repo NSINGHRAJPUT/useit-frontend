@@ -245,7 +245,7 @@ On toolpin.online, open the matching compressor, drop the copy, compare the new 
 
 Browser re-encode often drops EXIF, including GPS. That is usually a gift for public posts. If you need location gone on purpose, run Strip Image Metadata at /tools/strip-metadata after you are happy with the pixels. If you needed camera tags kept for a catalog, a canvas compressor is the wrong environment.
 
-ToolPin does not add a watermark and does not require an account. Individual files can be large (typical cap around 250 MB), but a 50-megapixel JPEG will still tax a phone tab because the whole bitmap sits in RAM. Use a laptop for huge files, or resize first.
+You can save the result directly without signing in, and the output carries no ToolPin branding. Individual files can be large (typical cap around 250 MB), but a 50-megapixel JPEG will still tax a phone tab because the whole bitmap sits in RAM. Use a laptop for huge files, or resize first.
 
 ## A short checklist before you hit upload
 
@@ -298,9 +298,9 @@ ToolPin does both in the browser on toolpin.online. The files are not uploaded, 
 
 Merge PDF at /tools/merge-pdf concatenates files in the order you choose. Each source keeps its pages. Nothing is redesigned. That is why a clean merge starts with a clean list. Name files 01-form.pdf, 02-id.pdf, 03-marksheet.pdf before you drop them in, or drag them in the tool after they load. A job application that puts the ID after the annexure looks sloppy even if every page is correct.
 
-Use merge for a university admission set, a loan file, a GST invoice bundle, a tender with a covering letter and drawings, or a clinic folder assembled from three labs. Do not merge when you only need two pages from a long report—extract those pages first. Do not merge files that still contain pages you would rather hide. Delete or extract first. Merge last.
+Use merge for a university admission set, a loan file, a GST invoice bundle, a tender with a covering letter and drawings, or a clinic folder assembled from three labs. Do not merge when you only need two pages from a long report—extract those pages first. Review each source for unwanted attachments before combining the files. Delete or extract first. Merge last.
 
-You can drop up to 20 PDFs. Individual files up to about 250 MB are typical. Twenty small scans merge faster than two huge photographed books. If one source is a 120 MB scan of a bound register, compress that file first at /tools/compress-pdf, then merge. A 400-page combined scan is painful to email even when the merge itself succeeds.
+You can drop up to 20 PDFs. Individual files up to about 250 MB are typical. Twenty small scans merge faster than two huge photographed books. If one source is a 120 MB scan of a bound register, compress that file first at /tools/compress-pdf, then merge. For a long scan, agree on chapter boundaries with the recipient before building one large attachment.
 
 ## Split, extract, and delete are different jobs
 
@@ -357,7 +357,7 @@ ToolPin is free for these chores. You can merge again as often as you need. That
           "Merge PDF accepts up to 20 files, with a typical 250 MB limit per file. Compress huge scans before merging if the combined packet must fit email.",
       },
       {
-        question: "What is the difference between split and extract?",
+        question: "Should I split a packet or extract just a few pages?",
         answer:
           "Split breaks a PDF into pages or ranges as separate files. Extract builds one PDF that contains only the pages you picked. Use delete when you want to drop pages from the original document.",
       },
@@ -393,7 +393,7 @@ That is different from image and PDF tools on the same site, which stay on your 
 
 The PDF follows the Word page size, margins, headers, and footers. Embedded images and most tables survive. What can change: uncommon fonts if they were not embedded, complex SmartArt, and some floating text boxes. If a logo looks wrong, convert the logo to a regular inline image in Word and convert again.
 
-Tracked changes and comments are the usual surprise. Accept or reject revisions before you convert if you do not want markup in the PDF. Hidden text and document properties (author name, company) can appear in PDF metadata. Strip those in Word if you need a clean file.
+Tracked changes and comments are the usual surprise. Review tracked changes in the source and decide which edits belong in the version you intend to share. Hidden text and document properties (author name, company) can appear in PDF metadata. Strip those in Word if you need a clean file.
 
 High-resolution photos inside a thesis produce a large PDF. Compress pictures in Word before you upload if email limits matter. For print, use the page setup that matches the paper. A4 is standard in India; Letter is common in the US. The converter respects that setup; it does not crop the page to a different size.
 
@@ -401,7 +401,7 @@ Cover pages, tables of contents, and numbered headings usually render correctly 
 
 ## After you download
 
-Open the PDF and skim every page, especially tables that span a page break and any page that uses columns. If something is off, adjust the DOCX and convert again rather than editing the PDF. When you need the reverse—a PDF that should become an editable Word file—use PDF to DOCX at /tools/pdf-to-docx, and remember that reconstruction is never pixel-identical to the original .docx.
+Compare the first and last row of every table with the Word original. On a two-column page, follow the final sentence in the left column into the right one. Make corrections in the editable original so that every future export includes the fix. When you need the reverse—a PDF that should become an editable Word file—use PDF to DOCX at /tools/pdf-to-docx, and remember that reconstruction is never pixel-identical to the original .docx.
 
 If the PDF is too large for a portal, run Compress PDF at /tools/compress-pdf. If you only needed the words, DOCX to Text at /tools/docx-to-text extracts them in the browser without a server trip. RTF to PDF and ODT to PDF exist on ToolPin for other word processors.
 
@@ -450,13 +450,13 @@ You can convert as often as you need. There is no daily cap for this kind of job
       "Phone photos hide GPS, timestamps, and camera tags. Strip metadata in the browser before you post, list a home, or email a scan.",
     content: `A JPEG from a phone is a picture plus a directory of tags most people never open. GPS coordinates to a few meters, altitude, capture time, time zone, camera make and model, sometimes a serial, sometimes the name you typed into the owner field, and the software that last saved the file. PNG is lighter but can still hold text chunks and timestamps. WebP can carry EXIF and XMP too.
 
-Social networks strip some of this on upload and not all of it, and they do it after the file has already crossed their servers. Marketplace apps and email do not reliably strip GPS. If you email a photo of a receipt on your kitchen table, you may also be emailing your home coordinates. Stripping metadata is the boring privacy step that prevents that.
+Check the file before it leaves your phone. A platform may remove location tags from the public copy while receiving the original during upload. Marketplace apps and email do not reliably strip GPS. For a receipt photographed at home, inspect the location field before attaching the image to a reimbursement request. Stripping metadata is the boring privacy step that prevents that.
 
 ToolPin Strip Image Metadata at /tools/strip-metadata re-encodes a copy in your browser. The photo is not uploaded to toolpin.online. That is the point: you should not send GPS to a stranger in order to delete GPS.
 
 ## What stripping does and what it does not
 
-Stripping writes a new image file that contains the pixels (and maybe an ICC profile) without those tags. It is not encryption. It is not anonymization of the scene. A recognizable storefront is still a recognizable storefront. Faces are still faces. House numbers in the frame are still house numbers. This tool does not blur plates or redact chat names. Crop or cover those separately.
+Stripping writes a new image file that contains the pixels (and maybe an ICC profile) without those tags. It is not encryption. It is not anonymization of the scene. A shop sign or a distinctive entrance can reveal the street even when the GPS fields are gone. Faces are still faces. House numbers in the frame are still house numbers. This tool does not blur plates or redact chat names. Crop or cover those separately.
 
 Thumbnail EXIF—a tiny preview buried inside some JPEGs—usually goes away with a full re-encode, which is good. Old thumbnails have leaked uncropped versions before. Maker notes that some cameras bury may or may not all vanish. For a high-risk file, a second pass through a dedicated inspector on your machine is wise.
 
@@ -474,7 +474,7 @@ Many “EXIF removers” ask you to upload the photo. That is a poor joke. ToolP
 
 Re-encoding has a cost. JPEG is decoded and saved again, so you may see a slight quality shift and a different file size. For a public post, that trade is acceptable. For a forensics archive, do not re-encode; work on a copy with a dedicated EXIF editor that rewrites segments without touching the image data.
 
-PNG and WebP similarly lose ancillary chunks on canvas write. Color may flatten to sRGB. That is correct for the web. Print workflows that needed a rare profile should use a tool that can keep the ICC and drop only GPS.
+For a PNG or WebP, compare the exported properties with the source rather than assuming that every metadata field survived the canvas export. Color may flatten to sRGB. That is correct for the web. Print workflows that needed a rare profile should use a tool that can keep the ICC and drop only GPS.
 
 ## A sharing checklist that actually gets used
 
@@ -533,7 +533,7 @@ Pretty-print adds consistent indentation and line breaks so objects, nested arra
 
 This is not a schema linter. It will not tell you that amount should be a number or that email is required. It only asks: is this valid JSON, and can we reprint it with whitespace? For types and required keys, use JSON Schema in your project.
 
-The parser follows standard JSON: double-quoted keys and strings, no trailing commas, no comments, no undefined, no single quotes. JavaScript object literals that work in a .js file often fail here. That is correct. If you need JSONC or JSON5, strip comments in your editor first.
+For a quick syntax check, try {"paid":false}. Removing the quotes around paid or adding a comma after false makes that example invalid JSON. When moving a JavaScript configuration into a JSON file, replace expressions with actual data values first. That is correct. If you need JSONC or JSON5, strip comments in your editor first.
 
 Numbers stay numbers. Integers above JavaScript’s safe integer limit can lose precision. Bank IDs and snowflake IDs belong in strings in the source JSON. The formatter reprints what the parser accepted; it will not silently convert types.
 
@@ -555,7 +555,7 @@ JSON to CSV at /tools/json-to-csv is the next stop when the payload is an array 
 
 ## Errors you will actually see
 
-A parse error usually names a position. Look one token earlier: a missing comma after a value, an extra comma after the last property, or a key without quotes. Copy the snippet around that index into a smaller test. Do not “fix” JSON by wrapping the entire blob in extra quotes.
+A parse error usually names a position. If the error points to the second field, first check whether the previous field ends with a comma and its string has a closing quote. Copy the snippet around that index into a smaller test. Do not “fix” JSON by wrapping the entire blob in extra quotes.
 
 Empty input is an error, not an empty object. XML, YAML, and Python dicts fail. Convert those formats properly. If you paste a JWT or a Base64 blob, you are in the wrong tool; use Base64 Decode at /tools/base64-decode if that is what you have.
 
