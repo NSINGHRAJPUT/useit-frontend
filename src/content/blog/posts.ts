@@ -1,6 +1,100 @@
 import type { BlogPost } from "@toolkit-pro/shared-types";
 
 export const localBlogPosts: BlogPost[] = [
+
+  {
+    "slug": "cutout-edge-test",
+    "title": "How to spot a background-removal halo before you publish",
+    "excerpt": "Use two solid colours and one comparison pass to tell missing detail from a leftover fringe. Includes a real ToolPin cutout test.",
+    "content": "<p>A white product on a white page can look perfectly cut out even when a strip of the old background still surrounds it. Move that same PNG onto a dark sale banner and the strip becomes obvious. You can catch this before you design the banner.</p>\n<h2>Our test with a white dog on grass</h2>\n<p>While developing <a href=\"/tools/remove-background\">Background Remover</a>, we used a 1546 × 1213 photo of a white dog sitting on grass. The first cutout kept those dimensions and had transparent corners. It also left a dark outline along parts of the coat. Checking the dimensions and transparency alone would have missed the most visible defect.</p>\n<p>The tool estimates the subject on a 320 × 320 working image. It scales that mask back to the original dimensions. At the width of our sample, one column in that small mask covers nearly five columns of the original. A full-size export can still have a coarse boundary.</p>\n<h2>Run a three-view check</h2>\n<ol><li><strong>Start with the original.</strong> Choose a photo with one subject. Leave refinement on and move the comparison slider slowly across a narrow feature, such as an ear, a bag handle or a sleeve. Identify which details actually exist in the source.</li>\n<li><strong>Try a dark background.</strong> Move the slider back to Cutout. Choose a dark blue background. Look along the lightest edges for a pale rim. On a product with a handle, check the opening too.</li>\n<li><strong>Switch to white.</strong> Look for a dark or green fringe where the old background met the subject. On our dog photo the difficult areas were the tail and the line where the coat touched the grass.</li></ol>\n<h2>When to turn refinement off</h2>\n<p>Refinement compares the colours of nearby pixels that clearly belong to the subject or the background. In our test it reduced some dark residue, but fine fur remained imperfect. If you have a beige shirt against a beige wall, there may be too little colour separation to help. Save the first result, choose the original again, turn refinement off and make a second cutout.</p>\n<p>Compare both at the final display size. For a small avatar, a clean silhouette may matter more than a few flyaway hairs. For a catalogue photo, keep the version that preserves the shape of the merchandise. If both remove part of the product, take a new photo against a contrasting sheet.</p>\n<h2>Save the reusable version</h2>\n<p>Choose <strong>Transparent</strong> before downloading. A selected solid colour becomes part of the exported PNG. Put the saved file over a coloured shape in your slide or design editor to check that the corners really are transparent.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Image Tools",
+      "Guides"
+    ],
+    "tags": [
+      "background removal",
+      "edge refinement",
+      "transparent PNG"
+    ],
+    "seoTitle": "How to spot a background-removal halo before you publish",
+    "seoDescription": "Use two solid colours and one comparison pass to tell missing detail from a leftover fringe. Includes a real ToolPin cutout test.",
+    "focusKeyword": "background removal",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T06:00:00.000Z",
+    "updatedAt": "2026-12-21T06:00:00.000Z"
+  },
+  {
+    "slug": "photo-upload-limits",
+    "title": "A photo form asks for 600 × 800 pixels and under 200 KB. What comes first?",
+    "excerpt": "Work through a sample upload rule from the original crop to the final byte count, without stretching the portrait.",
+    "content": "<p>Suppose a form asks for a portrait in JPG format, exactly 600 × 800 pixels, smaller than 200 KB. Your phone gives you a landscape photo measuring 4032 × 3024. You have three separate jobs. Frame the face, meet the pixel dimensions and fit the byte limit. This is an illustrative rule. Follow the actual form if its requirements differ.</p>\n<h2>1. Work out the shape before touching the quality slider</h2>\n<p>The target width divided by height is 600 ÷ 800, or 0.75. Keeping the entire 3024 px height gives you a crop width of 3024 × 0.75 = 2268 px. A centred crop removes (4032 − 2268) ÷ 2 = 882 px from each side.</p>\n<p>Open <a href=\"/tools/crop-image\">Crop Image</a>. Frame a 3:4 portrait. Move the frame towards the face if the subject is off-centre. Keep enough space for the top of the head and the shoulders. If that is impossible, start with another photograph. Squeezing the landscape into a portrait distorts the face.</p>\n<h2>2. Reduce the dimensions once</h2>\n<p>Take the crop to <a href=\"/tools/resize-image\">Resize Image</a>. Set the width to 600 px. With the correct ratio the height should be 800 px. If you see 450 instead, you probably resized the original landscape. Return to the crop.</p>\n<p>Open the saved file’s properties. Check the actual dimensions rather than the size of the preview on screen. If the format is PNG, use <a href=\"/tools/png-to-jpg\">PNG to JPG</a> on an opaque copy. A transparent portrait needs the required background colour first.</p>\n<h2>3. Check the file size before compressing</h2>\n<p>If the JPEG is already 172,000 bytes, stop. If it is 236,000 bytes, use <a href=\"/tools/compress-jpg\">Compress JPG</a> on the resized master. A result of 188,000 bytes leaves a little room under a decimal 200 KB limit. These byte counts illustrate the decision, not promised compression results.</p>\n<p>Make each trial from the same master. Inspect the eyes and edges of glasses at actual size. If the form has a minimum size as well, use the least compression that fits both limits.</p>\n<h2>When the file still fails</h2>\n<p>Check whether the form expects JPG or JPEG as the extension, whether it has a separate signature field and whether the number shown is the size on disk or the actual file length. Keep the original, the cropped master and the final upload in separate files so you can correct one step without repeating the rest.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Image Tools",
+      "Guides"
+    ],
+    "tags": [
+      "photo upload",
+      "resize",
+      "file size"
+    ],
+    "seoTitle": "A photo form asks for 600 × 800 pixels and under 200 KB. What comes first?",
+    "seoDescription": "Work through a sample upload rule from the original crop to the final byte count, without stretching the portrait.",
+    "focusKeyword": "photo upload",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T05:00:00.000Z",
+    "updatedAt": "2026-12-21T05:00:00.000Z"
+  },
+  {
+    "slug": "pdf-page-manifest",
+    "title": "Build a page checklist for a multi-document PDF submission",
+    "excerpt": "A seven-page example shows how to catch a missing certificate, a rotated page and a duplicated scan before sending one attachment.",
+    "content": "<p>A seven-page PDF can contain six different pages and a duplicate. Counting pages is useful, but it will not catch a repeated certificate that has silently replaced another one. A short page checklist makes that mistake much easier to find.</p>\n<h2>Write down the destination pages first</h2>\n<p>Imagine a request for one cover letter, a two-page CV, a degree certificate and a three-page transcript. Before merging, open the four source documents and write down one recognisable detail from each. For practice, use blank sample sheets labelled with the names below.</p>\n<ul><li><strong>Page 1</strong> — cover letter. The last line is the sign-off.</li><li><strong>Pages 2–3</strong> — CV. Page 2 starts with the name and page 3 ends with the final project.</li><li><strong>Page 4</strong> — degree. Check the bottom edge of the seal.</li><li><strong>Pages 5–7</strong> — transcript. Note the first term on each sheet and make sure page 7 includes the final result.</li></ul>\n<h2>Fix individual scans before combining them</h2>\n<p>If your degree is a phone photo, crop out the desk without cutting through the seal, then use <a href=\"/tools/images-to-pdf\">Images to PDF</a>. If the transcript has a blank back between every sheet, inspect those backs for stamps before using <a href=\"/tools/delete-pages-pdf\">Delete PDF Pages</a>. Reopen the shortened transcript and confirm the first term on each page.</p>\n<h2>Use the boundaries as checkpoints</h2>\n<p>In <a href=\"/tools/merge-pdf\">Merge PDF</a>, place the cover, CV, degree and transcript in that order. Open the result and jump directly from page 3 to 4 and then to 5. You should move from the last CV project to the degree seal to the first term. If the transcript starts on page 4, check whether the CV lost a page or the degree was skipped.</p>\n<p>Now compare pages 5, 6 and 7 against the term labels. This is the step that catches the right page count with the wrong content.</p>\n<h2>Make the last check on the file you will send</h2>\n<p>If the attachment exceeds the size limit, try <a href=\"/tools/compress-pdf\">Compress PDF</a> on a copy. Read a small grade and inspect the seal again. Give the final file a distinct name, reopen it from the upload folder and compare the first and last page once more. Keep the separate originals in case the recipient asks for a replacement.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "PDF Tools",
+      "Guides"
+    ],
+    "tags": [
+      "PDF checklist",
+      "page order",
+      "document submission"
+    ],
+    "seoTitle": "Build a page checklist for a multi-document PDF submission",
+    "seoDescription": "A seven-page example shows how to catch a missing certificate, a rotated page and a duplicated scan before sending one attachment.",
+    "focusKeyword": "PDF checklist",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T04:00:00.000Z",
+    "updatedAt": "2026-12-21T04:00:00.000Z"
+  },
+  {
+    "slug": "spreadsheet-round-trip",
+    "title": "Test a CSV import with three rows before moving a whole spreadsheet",
+    "excerpt": "Use a copyable fixture to expose lost leading zeros, split names and missing zero quantities across CSV, JSON and Excel.",
+    "content": "<p>A spreadsheet can look tidy while its contents have changed. A store code of 00123 becomes 123, an item name splits across two columns, or a quantity of zero becomes an empty field. These errors are easy to miss across thousands of rows. Start with three invented records instead.</p>\n<h2>Copy this test file</h2>\n<p>Save these four lines in a plain-text file named <strong>stock-test.csv</strong>, or paste them into <a href=\"/tools/csv-to-json\">CSV to JSON</a>.</p>\n<pre style=\"overflow:auto;padding:1rem\"><code>store,item,qty\n00123,\"Tea, green\",0\n00456,\"12\"\" tray\",7\n00789,Café,</code></pre>\n<p>The first row tests a leading zero, a comma inside a name and a real zero. The second uses two consecutive double quotes to represent one inch mark. The third contains an accented letter and an intentionally missing quantity.</p>\n<h2>Write down the expected result</h2>\n<ul><li>There are three records with three fields each. The header names are store, item and qty.</li><li>The first store code has five characters. Tea, green occupies one field.</li><li>The second item reads 12&quot; tray with one visible quotation mark.</li><li>The last item reads Café. The missing quantity must remain distinguishable from the first row’s zero.</li></ul>\n<h2>Run two separate checks</h2>\n<p>First, inspect the JSON output in <a href=\"/tools/json-formatter\">JSON Formatter</a>. Look at the store value. If the zeros disappeared, the conversion has treated the identifier as a number. Stop before importing the real data. Set the identifier column to text in the source or receiving application and repeat the test.</p>\n<p>Next, pass the records through <a href=\"/tools/json-to-csv\">JSON to CSV</a>. Open the returned CSV in a text editor before opening it in a spreadsheet. If the zeros are present in the text but missing in the sheet, the spreadsheet’s import settings are the likely cause.</p>\n<h2>What counts as a pass?</h2>\n<p>Two CSV files can differ in quoting and line endings while carrying the same values. Compare the fields instead of comparing file sizes. Decide how your destination represents missing quantities before continuing. In a stock count, zero means someone counted and found none. A blank may mean nobody has counted yet.</p>",
+    "author": "ToolPin",
+    "categories": [
+      "Document Tools",
+      "Guides"
+    ],
+    "tags": [
+      "CSV",
+      "JSON",
+      "spreadsheet import"
+    ],
+    "seoTitle": "Test a CSV import with three rows before moving a whole spreadsheet",
+    "seoDescription": "Use a copyable fixture to expose lost leading zeros, split names and missing zero quantities across CSV, JSON and Excel.",
+    "focusKeyword": "CSV",
+    "faqs": [],
+    "status": "published",
+    "publishedAt": "2026-12-21T03:00:00.000Z",
+    "updatedAt": "2026-12-21T03:00:00.000Z"
+  }
+,
   {
     title: "JPG vs PNG vs WebP: When to Use Each Format",
     slug: "jpg-vs-png-vs-webp",
@@ -151,7 +245,7 @@ On toolpin.online, open the matching compressor, drop the copy, compare the new 
 
 Browser re-encode often drops EXIF, including GPS. That is usually a gift for public posts. If you need location gone on purpose, run Strip Image Metadata at /tools/strip-metadata after you are happy with the pixels. If you needed camera tags kept for a catalog, a canvas compressor is the wrong environment.
 
-ToolPin does not add a watermark and does not require an account. Individual files can be large (typical cap around 250 MB), but a 50-megapixel JPEG will still tax a phone tab because the whole bitmap sits in RAM. Use a laptop for huge files, or resize first.
+You can save the result directly without signing in, and the output carries no ToolPin branding. Individual files can be large (typical cap around 250 MB), but a 50-megapixel JPEG will still tax a phone tab because the whole bitmap sits in RAM. Use a laptop for huge files, or resize first.
 
 ## A short checklist before you hit upload
 
@@ -204,9 +298,9 @@ ToolPin does both in the browser on toolpin.online. The files are not uploaded, 
 
 Merge PDF at /tools/merge-pdf concatenates files in the order you choose. Each source keeps its pages. Nothing is redesigned. That is why a clean merge starts with a clean list. Name files 01-form.pdf, 02-id.pdf, 03-marksheet.pdf before you drop them in, or drag them in the tool after they load. A job application that puts the ID after the annexure looks sloppy even if every page is correct.
 
-Use merge for a university admission set, a loan file, a GST invoice bundle, a tender with a covering letter and drawings, or a clinic folder assembled from three labs. Do not merge when you only need two pages from a long report—extract those pages first. Do not merge files that still contain pages you would rather hide. Delete or extract first. Merge last.
+Use merge for a university admission set, a loan file, a GST invoice bundle, a tender with a covering letter and drawings, or a clinic folder assembled from three labs. Do not merge when you only need two pages from a long report—extract those pages first. Review each source for unwanted attachments before combining the files. Delete or extract first. Merge last.
 
-You can drop up to 20 PDFs. Individual files up to about 250 MB are typical. Twenty small scans merge faster than two huge photographed books. If one source is a 120 MB scan of a bound register, compress that file first at /tools/compress-pdf, then merge. A 400-page combined scan is painful to email even when the merge itself succeeds.
+You can drop up to 20 PDFs. Individual files up to about 250 MB are typical. Twenty small scans merge faster than two huge photographed books. If one source is a 120 MB scan of a bound register, compress that file first at /tools/compress-pdf, then merge. For a long scan, agree on chapter boundaries with the recipient before building one large attachment.
 
 ## Split, extract, and delete are different jobs
 
@@ -263,7 +357,7 @@ ToolPin is free for these chores. You can merge again as often as you need. That
           "Merge PDF accepts up to 20 files, with a typical 250 MB limit per file. Compress huge scans before merging if the combined packet must fit email.",
       },
       {
-        question: "What is the difference between split and extract?",
+        question: "Should I split a packet or extract just a few pages?",
         answer:
           "Split breaks a PDF into pages or ranges as separate files. Extract builds one PDF that contains only the pages you picked. Use delete when you want to drop pages from the original document.",
       },
@@ -299,7 +393,7 @@ That is different from image and PDF tools on the same site, which stay on your 
 
 The PDF follows the Word page size, margins, headers, and footers. Embedded images and most tables survive. What can change: uncommon fonts if they were not embedded, complex SmartArt, and some floating text boxes. If a logo looks wrong, convert the logo to a regular inline image in Word and convert again.
 
-Tracked changes and comments are the usual surprise. Accept or reject revisions before you convert if you do not want markup in the PDF. Hidden text and document properties (author name, company) can appear in PDF metadata. Strip those in Word if you need a clean file.
+Tracked changes and comments are the usual surprise. Review tracked changes in the source and decide which edits belong in the version you intend to share. Hidden text and document properties (author name, company) can appear in PDF metadata. Strip those in Word if you need a clean file.
 
 High-resolution photos inside a thesis produce a large PDF. Compress pictures in Word before you upload if email limits matter. For print, use the page setup that matches the paper. A4 is standard in India; Letter is common in the US. The converter respects that setup; it does not crop the page to a different size.
 
@@ -307,7 +401,7 @@ Cover pages, tables of contents, and numbered headings usually render correctly 
 
 ## After you download
 
-Open the PDF and skim every page, especially tables that span a page break and any page that uses columns. If something is off, adjust the DOCX and convert again rather than editing the PDF. When you need the reverse—a PDF that should become an editable Word file—use PDF to DOCX at /tools/pdf-to-docx, and remember that reconstruction is never pixel-identical to the original .docx.
+Compare the first and last row of every table with the Word original. On a two-column page, follow the final sentence in the left column into the right one. Make corrections in the editable original so that every future export includes the fix. When you need the reverse—a PDF that should become an editable Word file—use PDF to DOCX at /tools/pdf-to-docx, and remember that reconstruction is never pixel-identical to the original .docx.
 
 If the PDF is too large for a portal, run Compress PDF at /tools/compress-pdf. If you only needed the words, DOCX to Text at /tools/docx-to-text extracts them in the browser without a server trip. RTF to PDF and ODT to PDF exist on ToolPin for other word processors.
 
@@ -356,13 +450,13 @@ You can convert as often as you need. There is no daily cap for this kind of job
       "Phone photos hide GPS, timestamps, and camera tags. Strip metadata in the browser before you post, list a home, or email a scan.",
     content: `A JPEG from a phone is a picture plus a directory of tags most people never open. GPS coordinates to a few meters, altitude, capture time, time zone, camera make and model, sometimes a serial, sometimes the name you typed into the owner field, and the software that last saved the file. PNG is lighter but can still hold text chunks and timestamps. WebP can carry EXIF and XMP too.
 
-Social networks strip some of this on upload and not all of it, and they do it after the file has already crossed their servers. Marketplace apps and email do not reliably strip GPS. If you email a photo of a receipt on your kitchen table, you may also be emailing your home coordinates. Stripping metadata is the boring privacy step that prevents that.
+Check the file before it leaves your phone. A platform may remove location tags from the public copy while receiving the original during upload. Marketplace apps and email do not reliably strip GPS. For a receipt photographed at home, inspect the location field before attaching the image to a reimbursement request. Stripping metadata is the boring privacy step that prevents that.
 
 ToolPin Strip Image Metadata at /tools/strip-metadata re-encodes a copy in your browser. The photo is not uploaded to toolpin.online. That is the point: you should not send GPS to a stranger in order to delete GPS.
 
 ## What stripping does and what it does not
 
-Stripping writes a new image file that contains the pixels (and maybe an ICC profile) without those tags. It is not encryption. It is not anonymization of the scene. A recognizable storefront is still a recognizable storefront. Faces are still faces. House numbers in the frame are still house numbers. This tool does not blur plates or redact chat names. Crop or cover those separately.
+Stripping writes a new image file that contains the pixels (and maybe an ICC profile) without those tags. It is not encryption. It is not anonymization of the scene. A shop sign or a distinctive entrance can reveal the street even when the GPS fields are gone. Faces are still faces. House numbers in the frame are still house numbers. This tool does not blur plates or redact chat names. Crop or cover those separately.
 
 Thumbnail EXIF—a tiny preview buried inside some JPEGs—usually goes away with a full re-encode, which is good. Old thumbnails have leaked uncropped versions before. Maker notes that some cameras bury may or may not all vanish. For a high-risk file, a second pass through a dedicated inspector on your machine is wise.
 
@@ -380,7 +474,7 @@ Many “EXIF removers” ask you to upload the photo. That is a poor joke. ToolP
 
 Re-encoding has a cost. JPEG is decoded and saved again, so you may see a slight quality shift and a different file size. For a public post, that trade is acceptable. For a forensics archive, do not re-encode; work on a copy with a dedicated EXIF editor that rewrites segments without touching the image data.
 
-PNG and WebP similarly lose ancillary chunks on canvas write. Color may flatten to sRGB. That is correct for the web. Print workflows that needed a rare profile should use a tool that can keep the ICC and drop only GPS.
+For a PNG or WebP, compare the exported properties with the source rather than assuming that every metadata field survived the canvas export. Color may flatten to sRGB. That is correct for the web. Print workflows that needed a rare profile should use a tool that can keep the ICC and drop only GPS.
 
 ## A sharing checklist that actually gets used
 
@@ -439,7 +533,7 @@ Pretty-print adds consistent indentation and line breaks so objects, nested arra
 
 This is not a schema linter. It will not tell you that amount should be a number or that email is required. It only asks: is this valid JSON, and can we reprint it with whitespace? For types and required keys, use JSON Schema in your project.
 
-The parser follows standard JSON: double-quoted keys and strings, no trailing commas, no comments, no undefined, no single quotes. JavaScript object literals that work in a .js file often fail here. That is correct. If you need JSONC or JSON5, strip comments in your editor first.
+For a quick syntax check, try {"paid":false}. Removing the quotes around paid or adding a comma after false makes that example invalid JSON. When moving a JavaScript configuration into a JSON file, replace expressions with actual data values first. That is correct. If you need JSONC or JSON5, strip comments in your editor first.
 
 Numbers stay numbers. Integers above JavaScript’s safe integer limit can lose precision. Bank IDs and snowflake IDs belong in strings in the source JSON. The formatter reprints what the parser accepted; it will not silently convert types.
 
@@ -461,7 +555,7 @@ JSON to CSV at /tools/json-to-csv is the next stop when the payload is an array 
 
 ## Errors you will actually see
 
-A parse error usually names a position. Look one token earlier: a missing comma after a value, an extra comma after the last property, or a key without quotes. Copy the snippet around that index into a smaller test. Do not “fix” JSON by wrapping the entire blob in extra quotes.
+A parse error usually names a position. If the error points to the second field, first check whether the previous field ends with a comma and its string has a closing quote. Copy the snippet around that index into a smaller test. Do not “fix” JSON by wrapping the entire blob in extra quotes.
 
 Empty input is an error, not an empty object. XML, YAML, and Python dicts fail. Convert those formats properly. If you paste a JWT or a Base64 blob, you are in the wrong tool; use Base64 Decode at /tools/base64-decode if that is what you have.
 
