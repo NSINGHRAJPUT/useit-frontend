@@ -56,7 +56,7 @@ export const categories = [
     description:
       "Convert Word, Excel, PowerPoint, Markdown, RTF, and ODT files, plus CSV and plain-text extraction.",
     longDescription:
-      "Office conversions that need high-fidelity layout run on a temporary server and expire after download. Spreadsheet and text extractions (XLSX ↔ CSV, DOCX to text) stay on your device. Use these tools when you need a shareable PDF or editable data without installing Microsoft Office or LibreOffice.",
+      "PPTX, ODT and RTF to PDF require an upload. DOCX to PDF and XLSX to PDF run locally. Spreadsheet and text extractions (XLSX ↔ CSV, DOCX to text) stay on your device. Use these tools when you need a shareable PDF or editable data without installing Microsoft Office or LibreOffice.",
   },
   {
     name: "Text & Data Tools",
@@ -72,11 +72,11 @@ export const categories = [
 export const faqs = [
   [
     "Are my files uploaded to a server?",
-    "Most ToolPin tools process files entirely in your browser — they never leave your device. Only a handful of Office-to-PDF conversions (Word, PowerPoint, Excel, Markdown, RTF, ODT, and PDF-to-Word) need a short-lived server upload. Those files are deleted after the download link expires.",
+    "Only PPTX to PDF, RTF to PDF and ODT to PDF send files to the conversion server. The other tools run on your device. Check the processing label above each workspace before choosing a file.",
   ],
   [
     "Is ToolPin free to use?",
-    "Yes. Every tool on toolpin.online is free, with no account, watermark, or daily conversion cap for browser-based tools. Individual files up to 250 MB are supported for local processing.",
+    "Yes. Every tool on toolpin.online is free, with no account, watermark, or daily conversion cap for browser-based tools. Check the individual tool for its file limits.",
   ],
   [
     "Which file types are supported?",
@@ -92,11 +92,11 @@ export const faqs = [
   ],
   [
     "What are the file size limits?",
-    "Browser-based tools support individual files up to 250 MB, depending on available memory on your device. Server-side Office conversions may use a lower limit shown on the tool page.",
+    "Limits vary by tool and available device memory. Background Remover accepts up to 20 MB and 24 megapixels, with each side limited to 8192 pixels. Check the limits shown before selecting files.",
   ],
   [
     "Does ToolPin show ads?",
-    "Yes. Free tools are supported by Google AdSense. Ads use cookies as described in our Privacy Policy and Cookie Policy. You can control advertising cookies in your browser settings.",
+    "ToolPin may show ads through Google AdSense. Ads use cookies as described in our Privacy Policy and Cookie Policy. You can control advertising cookies in your browser settings.",
   ],
   [
     "Is there a watermark on converted files?",
