@@ -353,7 +353,7 @@ function PhotoPlanner() {
             <strong className="text-base">Keep {keep}% of the original area</strong>
             <p className="mt-2">The green frame is approximately {cw} × {ch} px. {w===cw && h===ch ? "The proportions already match." : "For a centred crop, trim "+left+" px left, "+(w-cw-left)+" right, "+top+" top and "+(h-ch-top)+" bottom. Move the frame to protect the subject."}</p>
             <p className="mt-2">{scale<1 ? "This crop needs enlargement. A higher-resolution source will give a clearer result." : "Resize the retained area to "+tw+" × "+th+" px."}</p>
-            <p className="mt-2"><strong>{bytes<limit?"Within the size limit.":"Over or at the limit."}</strong> {bytes<limit?"The entered file is "+(limit-bytes)+" bytes below the threshold.":"Remove at least "+(bytes-limit+1)+" bytes from the entered file."} Using 1 KB = 1,000 bytes. Recheck the exported file because the pixel count alone cannot predict its size.</p>
+            <p className="mt-2"><strong>{bytes<limit?"Within the size limit.":"Over or at the limit."}</strong> {bytes<limit?"The entered file is "+(limit-bytes)+" bytes below the threshold.":"Remove at least "+(bytes-limit+1)+(bytes===limit?" byte":" bytes")+" from the entered file."} Using 1 KB = 1,000 bytes. Recheck the exported file because the pixel count alone cannot predict its size.</p>
             <div className="mt-3 flex flex-wrap gap-4 font-semibold text-primary underline">
               <Link href="/tools/crop-image">Crop</Link><Link href="/tools/resize-image">Resize</Link><Link href="/tools/compress-jpg">Compress JPG</Link><Link href="/blog/photo-upload-limits">Worked example</Link>
             </div>
