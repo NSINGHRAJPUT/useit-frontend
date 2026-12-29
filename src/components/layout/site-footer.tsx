@@ -9,6 +9,8 @@ const columns = [
       ["Categories", "/categories"],
       ["Image tools", "/categories/image"],
       ["PDF tools", "/categories/pdf"],
+      ["Document tools", "/categories/document"],
+      ["Text tools", "/categories/text"],
       ["Blog", "/blog"],
       ["FAQ", "/faq"],
     ],
