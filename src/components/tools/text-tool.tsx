@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import type { ToolDefinition } from "@toolkit-pro/shared-types";
@@ -11,24 +11,62 @@ import { processTool } from "@/lib/processing/router";
 import { DownloadCard, type ToolResult } from "./download-card";
 import { ProcessingStatus, type ToolStatus } from "./processing-status";
 
+const samples: Record<string,string> = {
+  "csv-to-json": "store,item,qty\n00123,\"Tea, green\",0\n00456,\"12\"\" tray\",7\n00789,Café,",
+  "json-to-csv": "[{\"store\":\"00123\",\"item\":\"Tea, green\",\"qty\":\"0\"},{\"store\":\"00456\",\"item\":\"12\\\" tray\",\"qty\":\"7\"},{\"store\":\"00789\",\"item\":\"Café\",\"qty\":\"\"}]",
+  "json-formatter": "{\"order\":{\"items\":[{\"qty\":2}]}}",
+  "json-minify": "{ \"label\": \"New Delhi\", \"count\": 2 }",
+  "base64-encode": "ToolPin",
+  "base64-decode": "VG9vbFBpbg==",
+  "url-encode": "tea & coffee",
+  "url-decode": "summer%20sale%2Fblue",
+  "word-counter": "I build web tools",
+  "case-converter": "API guide for iOS",
+  "markdown-to-html": "## Changes\n\n- Fixed search",
+  "html-to-text": "<p>Read the <a href=\"/guide\">guide</a> today.</p>",
+  "qr-code-generator": "https://www.toolpin.online/",
+  "md5-hash": "Sample note",
+  "sha256-hash": "Sample note"
+};
+
 export function TextTool({ tool }: { tool: ToolDefinition }) {
   const [text, setText] = useState("");
   const [status, setStatus] = useState<ToolStatus>("idle");
   const [result, setResult] = useState<ToolResult | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const [preview,setPreview] = useState("");
+  const [problem,setProblem] = useState("");
+  const sample = samples[tool.slug];
+  useEffect(() => () => {
+    if (result?.isLocal && result.downloadUrl.startsWith("blob:")) URL.revokeObjectURL(result.downloadUrl);
+  }, [result]);
+  function change(value: string) {
+    setText(value);
+    setResult(null);
+    setPreview("");
+    setProblem("");
+    setStatus("idle");
+  }
+
   async function process() {
     if (!text.trim()) return toast.error("Enter text to process.");
-    setBusy(true);
+    setBusy(true); setProblem(""); setPreview("");
     setStatus("processing");
     setResult(null);
     try {
       const output = (await processTool({ tool, options: { text } })) as ToolResult;
+      if (output.isLocal && output.downloadUrl.startsWith("blob:") && tool.slug !== "qr-code-generator") {
+        try {
+          const data = await (await fetch(output.downloadUrl)).blob();
+          setPreview(await data.slice(0,48004).text());
+        } catch { /* The original download remains available. */ }
+      }
       setResult(output);
       setStatus("completed");
       toast.success("Conversion complete.");
     } catch (error) {
-      setStatus("failed");
+      setStatus("failed"); setProblem(error instanceof Error ? error.message : "Check the input and try again.");
       toast.error(error instanceof Error ? error.message : "Conversion failed.");
     } finally {
       setBusy(false);
@@ -37,12 +75,16 @@ export function TextTool({ tool }: { tool: ToolDefinition }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <div className="space-y-4 rounded-lg border bg-card p-6 shadow-sm">
-        <Label htmlFor="text-input">Input</Label>
+      <div className="min-w-0 space-y-4 rounded-lg border bg-card p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Label htmlFor="text-input">Input</Label>
+          {sample && !text && <button type="button" className="text-sm font-semibold text-primary underline" disabled={busy} onClick={()=>change(sample)}>Try sample data</button>}
+          {sample && text===sample && <button type="button" disabled={busy} onClick={()=>change("")}>Clear sample</button>}
+        </div>
         <Textarea
           id="text-input"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          disabled={busy} onChange={(e) => change(e.target.value)}
           placeholder="Paste your text, JSON, CSV, or data here…"
           className={
             tool.slug === "html-to-text"
@@ -54,6 +96,23 @@ export function TextTool({ tool }: { tool: ToolDefinition }) {
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
           Process
         </Button>
+        {problem && <p role="alert">{problem}</p>}
+        {result && preview && (
+          <div className="mt-4 rounded-xl border bg-muted p-4">
+            <div className="flex items-center justify-between gap-3">
+              <strong>Result{preview.length > 12000 ? " (first 12,000 characters)" : ""}</strong>
+              {preview.length <= 12000 && <button type="button" className="text-sm font-semibold underline" onClick={async () => {
+                try { await navigator.clipboard.writeText(preview); toast.success("Copied result."); }
+                catch { toast.error("Select the result and copy it manually."); }
+              }}>Copy result</button>}
+            </div>
+            <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all text-sm">{preview.slice(0,12000)}</pre>
+          </div>
+        )}
+        {result && tool.slug === "qr-code-generator" && result.isLocal && (
+          <img src={result.downloadUrl} alt="Generated QR code" width={220} height={220} className="mt-4 bg-white" />
+        )}
+
       </div>
       <div className="space-y-4">
         <ProcessingStatus status={status} />
