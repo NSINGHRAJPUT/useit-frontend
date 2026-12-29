@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="13 August 2026">
+    <LegalPage title="Privacy Policy" updated="29 December 2026">
       <p>
         This policy explains how ToolPin (“we”, “us”) treats information when you use toolpin.online. We designed the product
         so most files never reach our servers. Please also read the <Link href="/cookie-policy">Cookie Policy</Link>{" "}
@@ -28,11 +28,11 @@ export default function PrivacyPage() {
 
       <h2>Files you process</h2>
       <p>
-        <strong>Browser-local tools</strong> (image conversion and compression, most PDF tools, CSV/Excel helpers, and
+        <strong>Browser-local tools</strong> (image conversion and compression, PDF tools, DOCX, Markdown and CSV/Excel helpers, and
         all text utilities) run in your browser. Those files are not uploaded to ToolPin and are not stored by us.
       </p>
       <p>
-        <strong>Server tools</strong> (DOCX/PPTX/XLSX/MD/RTF/ODT to PDF, and PDF to DOCX) upload a file so we can
+        <strong>Server tools</strong> (PPTX to PDF, RTF to PDF and ODT to PDF) upload a file so we can
         convert layout accurately. We keep the upload and result only long enough to let you download, then delete
         them automatically when the link expires. Do not upload content you are not allowed to process.
       </p>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
 
       <h2>Google AdSense and advertising cookies</h2>
       <p>
-        We use Google AdSense (publisher ID ca-pub-4634994555998964) to show ads that fund the free tools. Google may
+        ToolPin may display ads through Google AdSense (publisher ID ca-pub-4634994555998964). Google may
         use cookies, including advertising cookies, to serve ads based on your visits to this site and other sites on
         the internet. Google’s use of advertising cookies enables it and its partners to serve ads based on your visit
         to toolpin.online and/or other sites.
