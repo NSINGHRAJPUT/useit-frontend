@@ -9,7 +9,7 @@ export const textToolContent: ToolSeoMap = {
       "Pretty-print JSON in your browser on ToolPin. Paste a minified payload or a messy API response, and the formatter indents objects, arrays, and keys so you can read them. Validation catches missing commas and unquoted keys before you ship the file. Everything stays on your device — nothing is uploaded. The tool is free and needs no account.",
     howToSteps: [
       "Open the JSON Formatter on ToolPin. Processing never leaves this tab.",
-      "Paste JSON, or drop a .json file if the page accepts one.",
+      "Paste the JSON, choose a UTF-8 JSON file up to 2 MB, or try the built-in sample.",
       "Run format. Invalid JSON shows a parse error instead of silently rewriting your data.",
       "Copy the indented result or download it as a .json file.",
       "Paste the formatted text into your editor, ticket, or documentation.",
@@ -348,7 +348,7 @@ Going the other way: CSV to JSON on ToolPin rebuilds an array of objects from ro
 
 CSV is a rectangle: headers on row one, values below. CSV to JSON on ToolPin maps that rectangle into [{ "Header": "value", ... }, ...]. Conversion runs in your browser. Nothing is uploaded. The tool is free and needs no account.
 
-If there is no header row, you will get keys like 0, 1, 2 or field1 — add a header in a text editor first. Duplicate headers collide; rename columns so each key is unique.
+ToolPin treats the first record as column names. If the first record contains data, add a header above it or you will lose that record as a data row. Empty or repeated headings stop the conversion. Check the reported record number when a row contains too many or too few fields.
 
 Delimiter issues are the same as CSV to XLSX: semicolon-separated European exports look like one column. Fix the delimiter before converting.
 
@@ -403,7 +403,7 @@ ToolPin does not host your JSON. Copy it into the project that needs it.`,
       {
         question: "What if my CSV has no header row?",
         answer:
-          "Add one. Without headers, keys will be generic and the JSON will be harder to use.",
+          "Add a header first. For example, put name,city above the first contact. Otherwise that contact becomes the property names.",
       },
       {
         question: "Can I convert TSV?",
