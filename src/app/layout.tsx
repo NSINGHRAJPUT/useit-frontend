@@ -90,6 +90,10 @@ export default async function RootLayout({
     if (!started) {
       started = true;
       window.dataLayer = window.dataLayer || [];
+      // The Google tag already records the first load. Track subsequent app routes only.
+      previous = location.pathname;
+      tag('set', {page_location: location.origin + previous, page_title: previous,
+        allow_google_signals: false, allow_ad_personalization_signals: false});
       tag('js', new Date());
       tag('config', id, {send_page_view:false, allow_google_signals:false,
         allow_ad_personalization_signals:false, page_location:location.origin + location.pathname,
