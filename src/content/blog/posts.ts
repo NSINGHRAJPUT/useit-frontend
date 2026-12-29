@@ -324,7 +324,7 @@ Bookmarks and forms inside a source file may or may not survive a browser merge 
 
 Offer letters, bank statements, and medical scans should not sit on a stranger’s disk while a website “processes” them. On ToolPin the join and the split happen in the tab. Close the tab when you are done. There is no history to delete on our side because we never received the files.
 
-That is different from Word-to-PDF on the same site, which needs a short-lived server job for layout. PDF merge and split do not. If a tool page says processing is local, believe it; if it says temporary upload, treat the file as something you are willing to send over HTTPS.
+DOCX to PDF also runs locally. PPTX, RTF and ODT to PDF use a server. When assembling a mixed packet, check each conversion route before you select a file.
 
 ## A workflow that does not lose pages
 
@@ -364,52 +364,14 @@ ToolPin is free for these chores. You can merge again as often as you need. That
     ],
     status: "published",
     publishedAt: "2026-03-18T09:00:00.000Z",
-    updatedAt: "2026-03-18T09:00:00.000Z",
+    updatedAt: "2026-12-29T00:00:00.000Z",
   },
   {
     title: "Convert Word to PDF Online Without Microsoft Office",
     slug: "convert-word-to-pdf-online",
     excerpt:
       "Turn a finished DOCX into a shareable PDF from any browser—no Word install, no watermark, and a clear picture of what can shift in layout.",
-    content: `A Word file is a draft. Fonts substitute, tracked changes leak, and page breaks move when someone opens the document in a different version of Word or in Google Docs. A PDF is a snapshot: what you see is what they print. When you are done writing and you need a file that travels—job applications, invoices, school submissions, a handbook for a website—you convert.
-
-You do not need Microsoft Office on the machine in front of you. ToolPin DOCX to PDF on toolpin.online accepts a .docx, converts it, and lets you download a PDF with no account and no watermark. This article is about doing that without surprises.
-
-## Use PDF when editing should stop
-
-Send a DOCX only when the other person must change the words. Send a PDF when they must read, print, sign on paper, or archive. Recruiters should not be able to bump your heading styles. A client should not discover your comments. A print shop should not reflow a certificate onto two pages.
-
-If you still need an editable copy later, keep the Word file. The PDF is the publish format, not a replacement for version control.
-
-## What the converter expects
-
-The tool at /tools/docx-to-pdf wants a real Office Open XML document (.docx). Legacy .doc files from Word 97–2003 are a different binary. Open them in Word or LibreOffice, save as .docx, then convert. Macro-enabled .docm files should be saved as a .docx without macros if you only need the text and layout. Password-protected files cannot be converted until you remove the password on your computer.
-
-Word layout is too complex to rebuild reliably inside a browser tab. Tables with merged cells, floating images, footnotes, and theme fonts need a document engine. ToolPin therefore uploads the DOCX to a conversion server for a short job, builds the PDF, and lets you download it. The upload is temporary. After you download—or after the result expires unused—both the source and the output are deleted.
-
-That is different from image and PDF tools on the same site, which stay on your device. Do not upload documents that contain secrets you are not allowed to send over HTTPS. For highly confidential legal files, convert on an offline copy of LibreOffice. For everyday school and office work, the temporary-server model is the same pattern most online converters use; ToolPin expires the files instead of keeping a library.
-
-## Layout, fonts, and tracked changes
-
-The PDF follows the Word page size, margins, headers, and footers. Embedded images and most tables survive. What can change: uncommon fonts if they were not embedded, complex SmartArt, and some floating text boxes. If a logo looks wrong, convert the logo to a regular inline image in Word and convert again.
-
-Tracked changes and comments are the usual surprise. Review tracked changes in the source and decide which edits belong in the version you intend to share. Hidden text and document properties (author name, company) can appear in PDF metadata. Strip those in Word if you need a clean file.
-
-High-resolution photos inside a thesis produce a large PDF. Compress pictures in Word before you upload if email limits matter. For print, use the page setup that matches the paper. A4 is standard in India; Letter is common in the US. The converter respects that setup; it does not crop the page to a different size.
-
-Cover pages, tables of contents, and numbered headings usually render correctly if they already look correct in Word’s Print Layout view. If Print Layout is already broken, fix it in Word first. The PDF will not repair a messy source.
-
-## After you download
-
-Compare the first and last row of every table with the Word original. On a two-column page, follow the final sentence in the left column into the right one. Make corrections in the editable original so that every future export includes the fix. When you need the reverse—a PDF that should become an editable Word file—use PDF to DOCX at /tools/pdf-to-docx, and remember that reconstruction is never pixel-identical to the original .docx.
-
-If the PDF is too large for a portal, run Compress PDF at /tools/compress-pdf. If you only needed the words, DOCX to Text at /tools/docx-to-text extracts them in the browser without a server trip. RTF to PDF and ODT to PDF exist on ToolPin for other word processors.
-
-## A practical convert checklist
-
-Finish the draft. Accept tracked changes. Delete comments. Check Print Layout, including leftover blank pages. Save as .docx. Open DOCX to PDF on toolpin.online, upload, wait, download. Preview. Rename the file for the purpose (offer-letter.pdf, not document.pdf). Keep the Word source until the recipient confirms the PDF opens.
-
-You can convert as often as you need. There is no daily cap for this kind of job on ToolPin and no watermark on the pages. The cost of a second pass is a few minutes, which is cheaper than sending a PDF that still shows “Comment from intern.”`,
+    content: "<p>Suppose a two-page CV opens correctly in Word, but the PDF puts the last job title at the bottom of page one and its dates at the top of page two. The file converted successfully. It still needs a layout check. Here is a way to decide whether to keep the browser export or use the original editor.</p>\n<h2>Start with a disposable document</h2>\n<p>Make a new DOCX with a heading, a short paragraph, a two-column table and a second heading after a manual page break. Put the words “End of sample” on the last line. If your real file has a header or footer, include a page number in this test. Avoid private information while comparing settings.</p>\n<p>Open <a href=\"/tools/docx-to-pdf\">DOCX to PDF</a> and select the sample. The tool reads a modern .docx file. Renaming a legacy .doc file will not change its format. Use the original editor’s Save As option to make a genuine DOCX first.</p>\n<h2>What the browser actually does</h2>\n<p>ToolPin uses Mammoth to read the DOCX and convert its structure into HTML on your device. The browser then renders that intermediate layout into PDF pages. The DOCX is not sent to ToolPin’s conversion server. This is different from the PPTX, ODT and RTF to PDF routes, which require an upload.</p>\n<p>The intermediate page does not have Word’s full layout engine. A clean heading and ordinary paragraph usually have a simpler path through this process than floating text boxes, merged tables or two-column pages. Do not assume margins, page numbers, fonts, links or selectable text survived.</p>\n<h2>Check the result in four passes</h2>\n<ol><li><strong>At thumbnail size</strong>, count the pages. A nearly empty final page often reveals a change in line spacing.</li><li><strong>At reading size</strong>, follow the text across each page boundary. Check that the dates still sit next to the correct job and the last row is visible.</li><li><strong>At higher zoom</strong>, inspect small type, logos and the table border. A page can look clean on a phone but show jagged edges in print.</li><li><strong>With search</strong>, look for “End of sample”. Try selecting it with the cursor as well. If the PDF viewer cannot find the text, avoid that output for forms that need machine-readable text.</li></ol>\n<h2>Choose the right handoff</h2>\n<p>For a short note that someone will read visually, the browser result may be enough. For a CV being parsed by a recruiting system, a document requiring accessibility tags or a form with fixed positions, use the original editor’s PDF export and verify the required properties. For an editable transcript, try <a href=\"/tools/docx-to-text\">DOCX to Text</a> instead.</p>\n<p>Before exporting a real document, resolve tracked changes in a copy and remove comments meant only for the author. Keep the source and the verified PDF under distinct filenames. Reopen the exact attachment you plan to send.</p>",
     author: "ToolPin",
     categories: ["Document Tools", "Guides"],
     tags: ["word to pdf", "docx", "office converter", "pdf"],
@@ -421,7 +383,7 @@ You can convert as often as you need. There is no daily cap for this kind of job
       {
         question: "Does Word to PDF run entirely in my browser?",
         answer:
-          "No. Word layout needs a document engine, so ToolPin uploads the .docx temporarily, converts it, and deletes the files after you download or the link expires. Image and most PDF tools on toolpin.online stay local instead.",
+          "Yes. DOCX to PDF uses a local HTML conversion and browser rendering. Check layout, text selection and page breaks before sharing.",
       },
       {
         question: "Can I convert an old .doc file?",
@@ -431,7 +393,7 @@ You can convert as often as you need. There is no daily cap for this kind of job
       {
         question: "Will fonts and images match Word?",
         answer:
-          "Standard fonts, headings, tables, and embedded images usually match Print Layout. Rare fonts that were not embedded, SmartArt, and some floating objects can shift. Preview the PDF before you send it.",
+          "Font substitutions, images, margins and page breaks can differ. Compare the PDF to the original or use the source editor for precise print layout.",
       },
       {
         question: "Is the converter free, and do I need an account?",
@@ -441,7 +403,7 @@ You can convert as often as you need. There is no daily cap for this kind of job
     ],
     status: "published",
     publishedAt: "2026-04-09T09:00:00.000Z",
-    updatedAt: "2026-04-09T09:00:00.000Z",
+    updatedAt: "2026-12-29T00:00:00.000Z",
   },
   {
     title: "Remove EXIF Before Sharing Photos: A Practical Privacy Guide",

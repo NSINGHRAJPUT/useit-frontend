@@ -5,6 +5,10 @@ import { categories, siteConfig, tools } from "@/constants/site";
 /** Stable catalog date — bump when static/tool pages meaningfully change. */
 const CATALOG_LAST_MODIFIED = new Date("2026-10-28T12:00:00.000Z");
 
+const DEC_GUIDES = new Date("2026-12-21T00:00:00.000Z");
+const FILE_LAB = new Date("2026-12-29T00:00:00.000Z");
+const refreshed = new Set(["", "/tools", "/about", "/faq", "/privacy-policy", "/blog"]);
+
 const staticRoutes: Array<{
   route: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -41,19 +45,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map(({ route, changeFrequency, priority }) => ({
       url: `${siteConfig.url}${route}`,
-      lastModified: CATALOG_LAST_MODIFIED,
+      lastModified: refreshed.has(route) ? FILE_LAB : CATALOG_LAST_MODIFIED,
       changeFrequency,
       priority,
     })),
     ...categories.map((category) => ({
       url: `${siteConfig.url}/categories/${category.slug}`,
-      lastModified: CATALOG_LAST_MODIFIED,
+      lastModified: category.slug === "document" ? FILE_LAB : CATALOG_LAST_MODIFIED,
       changeFrequency: "weekly" as const,
       priority: 0.75,
     })),
     ...tools.map((tool) => ({
       url: `${siteConfig.url}/tools/${tool.slug}`,
-      lastModified: CATALOG_LAST_MODIFIED,
+      lastModified: tool.inputType === "text" && tool.category === "text" && tool.slug !== "text-to-html" ? FILE_LAB : DEC_GUIDES,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

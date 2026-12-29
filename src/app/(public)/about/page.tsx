@@ -42,17 +42,26 @@ export default function AboutPage() {
           compression, PDF merge/split/compress, Office document export, and text/data helpers. Each tool has its own
           page with a working widget, a how-to, and a written guide.
         </p>
-        <h2>How processing works</h2>
+        <h2>Which files leave your device?</h2>
         <p>
-          Most tools run entirely in your browser using Web APIs, Canvas, pdf-lib, and similar libraries. Your file is
-          not uploaded to ToolPin for those workflows. A small set of Office conversions (Word, PowerPoint, Excel,
-          Markdown, RTF, and ODT to PDF, plus PDF to Word) needs a short-lived server job so we can preserve layout.
-          Those files are stored only until the download link expires, then deleted.
+          {tools.filter(t => t.processingLocation === "client").length} tools process the input in your browser.
+          For example, DOCX to PDF reads the document locally, converts it to HTML and renders the result as PDF pages.
+          This can move a table or change a page break. Compare the result with the source before sharing it.
         </p>
+        <p>These conversions send your file to a server. Only select files you have permission to upload.</p>
+        <ul>{tools.filter(t => t.processingLocation === "server").map(t => (
+          <li key={t.slug}><Link href={"/tools/" + t.slug}>{t.name}</Link></li>
+        ))}</ul>
+        <h2>How to check a result</h2>
+        <p>Each tool includes a worked example. For a quick check, choose Try sample data in
+          {" "}<Link href="/tools/csv-to-json">CSV to JSON</Link>. The first store code should retain both leading zeros,
+          and the comma inside the tea label should stay in one field. Our <Link href="/blog/spreadsheet-round-trip">round-trip exercise</Link> explains why these details matter.</p>
+        <p>When reporting a problem, include the tool name, browser, file type and what you expected.
+          Replace names and private data with invented values. Please do not email confidential originals.</p>
         <h2>Who we are</h2>
         <p>
           ToolPin is an independent product operated from India and published on the toolpin.online domain. We are not Adobe,
-          Microsoft, or Google. The site is supported by Google AdSense so the tools can stay free.
+          Microsoft, or Google. We use Google AdSense to request advertising where available. Tools remain free even when no ad appears.
         </p>
         <h2>What we do not do</h2>
         <p>
