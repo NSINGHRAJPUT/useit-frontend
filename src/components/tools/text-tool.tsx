@@ -37,6 +37,7 @@ export function TextTool({ tool }: { tool: ToolDefinition }) {
 
   const [preview,setPreview] = useState("");
   const [problem,setProblem] = useState("");
+  const [mode,setMode] = useState("upper");
   const sample = samples[tool.slug];
   useEffect(() => () => {
     if (result?.isLocal && result.downloadUrl.startsWith("blob:")) URL.revokeObjectURL(result.downloadUrl);
@@ -55,7 +56,7 @@ export function TextTool({ tool }: { tool: ToolDefinition }) {
     setStatus("processing");
     setResult(null);
     try {
-      const output = (await processTool({ tool, options: { text } })) as ToolResult;
+      const output = (await processTool({ tool, options: { text, case: mode } })) as ToolResult;
       if (output.isLocal && output.downloadUrl.startsWith("blob:") && tool.slug !== "qr-code-generator") {
         try {
           const data = await (await fetch(output.downloadUrl)).blob();
@@ -81,6 +82,27 @@ export function TextTool({ tool }: { tool: ToolDefinition }) {
           {sample && !text && <button type="button" className="text-sm font-semibold text-primary underline" disabled={busy} onClick={()=>change(sample)}>Try sample data</button>}
           {sample && text===sample && <button type="button" disabled={busy} onClick={()=>change("")}>Clear sample</button>}
         </div>
+        {tool.slug === "case-converter" && <label className="block text-sm font-semibold">Letter case
+          <select className="ml-3 rounded-lg border bg-background p-2" disabled={busy} value={mode} onChange={e=>{setMode(e.target.value);change(text)}}>
+            <option value="upper">UPPERCASE</option><option value="lower">lowercase</option>
+            <option value="title">Title Case</option><option value="sentence">Sentence case</option>
+          </select>
+        </label>}
+        {!text && ["csv-to-json","json-to-csv","json-formatter","json-minify"].includes(tool.slug) &&
+          <label className="block text-sm">Or choose a local {tool.slug === "csv-to-json" ? "CSV" : "JSON"} file (up to 2 MB)
+            <input className="mt-2 block w-full text-sm" type="file" disabled={busy}
+              accept={tool.slug === "csv-to-json" ? ".csv,text/csv" : ".json,application/json"}
+              onChange={async e=>{
+                const file=e.target.files?.[0];
+                e.target.value="";
+                if(!file)return;
+                if(file.size>2000000){setProblem("Choose a file under 2 MB or paste a smaller excerpt.");return;}
+                setBusy(true);
+                try{const value=await file.text();if(!value.trim())throw Error();change(value)}
+                catch{setProblem("Choose a non-empty UTF-8 text file.")}
+                finally{setBusy(false)}
+              }} />
+          </label>}
         <Textarea
           id="text-input"
           value={text}
