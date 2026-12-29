@@ -18,6 +18,37 @@ async function md5Hash(text: string): Promise<string> {
   return md5(text);
 }
 
+function parseRows(source: string): string[][] {
+  const input = source.replace(/^\uFEFF/, "");
+  const rows: string[][] = [];
+  let row: string[] = [], field = "", quoted = false, closed = false;
+  const finish = () => { row.push(field); field = ""; closed = false; };
+  for (let i = 0; i < input.length; i++) {
+    const c = input[i]!;
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (input[i + 1] === '"') { field += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (c === ",") finish();
+    else if (c === "\r" || c === "\n") {
+      if (row.length || field || closed) { finish(); rows.push(row); row = []; }
+      if (c === "\r" && input[i + 1] === "\n") i++;
+    } else if (closed) throw new Error("Unexpected text after a closing quote in record " + (rows.length + 1));
+    else if (c === '"') {
+      if (field) throw new Error("Unexpected quote in record " + (rows.length + 1));
+      quoted = true;
+    } else field += c;
+  }
+  if (quoted) throw new Error("Missing closing quote in record " + (rows.length + 1));
+  if (row.length || field || closed) { finish(); rows.push(row); }
+  return rows;
+}
+
+function csvCell(value: unknown): string {
+  const raw = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  return /[",\r\n]|^\s|\s$/.test(raw) ? '"' + raw.replace(/"/g, '""') + '"' : raw;
+}
+
 export async function processTextTool(input: ProcessInput): Promise<ProcessOutput> {
   const text = input.options.text ?? "";
   if (!text.trim()) throw new Error("Enter text to process.");
@@ -36,20 +67,24 @@ export async function processTextTool(input: ProcessInput): Promise<ProcessOutpu
   }
   if (slug === "json-to-csv") {
     const rows = JSON.parse(text);
-    if (!Array.isArray(rows)) throw new Error("JSON must be an array of objects.");
-    const keys = Object.keys(rows[0] ?? {});
-    const csv = [keys.join(","), ...rows.map((r: Record<string, unknown>) => keys.map((k) => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
+    if (!Array.isArray(rows) || !rows.length || rows.some(r => !r || typeof r !== "object" || Array.isArray(r))) {
+      throw new Error("Enter a non-empty JSON array of objects.");
+    }
+    const keys = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
+    if (!keys.length || keys.some(k => !k.trim())) throw new Error("Use non-empty column names.");
+    const csv = [keys.map(csvCell).join(","), ...rows.map(r => keys.map(k => csvCell(Object.prototype.hasOwnProperty.call(r,k) ? r[k] : "")).join(","))].join("\r\n");
     return { ...textOutput("output.csv", csv, "text/csv"), inputSize };
   }
   if (slug === "csv-to-json") {
-    const lines = text.trim().split("\n");
-    const headers = lines[0]!.split(",").map((h) => h.trim());
-    const data = lines.slice(1).map((line) => {
-      const values = line.split(",");
-      return Object.fromEntries(headers.map((h, i) => [h, values[i]?.trim() ?? ""]));
+    const rows = parseRows(text);
+    const headers = rows.shift() ?? [];
+    if (!headers.length || headers.some(h => !h.trim()) || new Set(headers).size !== headers.length)
+      throw new Error("Give every CSV column a distinct, non-empty heading.");
+    const data = rows.map((row,index) => {
+      if (row.length !== headers.length) throw new Error("Record " + (index+2) + " contains " + row.length + " fields. Expected " + headers.length + ".");
+      return Object.fromEntries(headers.map((key,i) => [key,row[i]]));
     });
-    const out = JSON.stringify(data, null, 2);
-    return { ...textOutput("output.json", out, "application/json"), inputSize };
+    return { ...textOutput("output.json", JSON.stringify(data,null,2), "application/json"), inputSize };
   }
   if (slug === "base64-encode") {
     const out = btoa(unescape(encodeURIComponent(text)));
