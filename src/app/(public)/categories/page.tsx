@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tool Categories",
+  title: "Choose a Tool by File Type and Task",
   description:
     "Browse ToolPin tools by category: image converters, PDF editors, Office document exports, and text utilities.",
   path: "/categories",
@@ -25,6 +25,19 @@ export default function CategoriesPage() {
         ToolPin groups {tools.length} free utilities into four suites. Open a category to see converters, compressors,
         and formatters built for that job. Most image, PDF, and text tools run locally in your browser.
       </p>
+      <section className="mt-6 rounded-2xl border border-gold/20 p-5">
+        <h2 className="font-heading text-xl font-semibold">Which tool fits your file?</h2>
+        <dl className="mt-4 grid gap-5 text-sm leading-6 md:grid-cols-2">
+          <div><dt className="font-semibold">A portal rejects your photo</dt>
+            <dd>For a pixel error, <Link className="underline" href="/tools/resize-image">resize the image</Link>. If the width and height already match but the file exceeds the byte limit, <Link className="underline" href="/tools/compress-jpg">compress the JPEG</Link>.</dd></div>
+          <div><dt className="font-semibold">A PDF contains a table you need</dt>
+            <dd>Try selecting a word in the PDF. If it highlights, start with <Link className="underline" href="/tools/pdf-to-text">text extraction</Link>. A scanned page may need optical character recognition. Exporting to PNG preserves the appearance only.</dd></div>
+          <div><dt className="font-semibold">You need to share a workbook</dt>
+            <dd>Use <Link className="underline" href="/tools/xlsx-to-csv">CSV for importing rows</Link> into another app. For a printed review, <Link className="underline" href="/tools/xlsx-to-pdf">export a PDF</Link> and check the rightmost column for clipping.</dd></div>
+          <div><dt className="font-semibold">An API returns one long line</dt>
+            <dd>Use the <Link className="underline" href="/tools/json-formatter">JSON formatter</Link> to inspect nested fields. If you need spreadsheet columns, check that the top level is an array of records before <Link className="underline" href="/tools/json-to-csv">converting to CSV</Link>.</dd></div>
+        </dl>
+      </section>
       <div className="mt-8 grid gap-6">
         {categories.map((category, index) => {
           const categoryTools = tools.filter((t) => t.category === category.slug);
