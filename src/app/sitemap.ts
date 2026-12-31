@@ -7,7 +7,7 @@ const CATALOG_LAST_MODIFIED = new Date("2026-10-28T12:00:00.000Z");
 
 const DEC_GUIDES = new Date("2026-12-21T00:00:00.000Z");
 const FILE_LAB = new Date("2026-12-29T00:00:00.000Z");
-const CATEGORY_GUIDES = new Date("2026-12-31T00:00:00.000Z");
+const DECEMBER_31 = new Date("2026-12-31T00:00:00.000Z");
 const refreshed = new Set(["", "/tools", "/about", "/faq", "/privacy-policy", "/blog"]);
 
 const staticRoutes: Array<{
@@ -46,19 +46,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map(({ route, changeFrequency, priority }) => ({
       url: `${siteConfig.url}${route}`,
-      lastModified: route === "/categories" ? CATEGORY_GUIDES : refreshed.has(route) ? FILE_LAB : CATALOG_LAST_MODIFIED,
+      lastModified: route === "/categories" ? DECEMBER_31 : refreshed.has(route) ? FILE_LAB : CATALOG_LAST_MODIFIED,
       changeFrequency,
       priority,
     })),
     ...categories.map((category) => ({
       url: `${siteConfig.url}/categories/${category.slug}`,
-      lastModified: CATEGORY_GUIDES,
+      lastModified: DECEMBER_31,
       changeFrequency: "weekly" as const,
       priority: 0.75,
     })),
     ...tools.map((tool) => ({
       url: `${siteConfig.url}/tools/${tool.slug}`,
-      lastModified: tool.inputType === "text" && tool.category === "text" && tool.slug !== "text-to-html" ? FILE_LAB : DEC_GUIDES,
+      lastModified: tool.slug === "compress-pdf" ? DECEMBER_31 : tool.inputType === "text" && tool.category === "text" && tool.slug !== "text-to-html" ? FILE_LAB : DEC_GUIDES,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
