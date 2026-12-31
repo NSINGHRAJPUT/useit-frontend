@@ -179,13 +179,12 @@ ToolPin Split PDF is free and has no signup. Close the tab when you are finished
     seoTitle: "Compress PDF Online Free — Shrink Size Locally | ToolPin",
     seoDescription:
       "Reduce PDF file size in your browser for email and portal uploads. ToolPin compresses locally—no upload, no account, no watermark. Free, typical 250MB.",
-    intro:
-      "Portals bounce PDFs that exceed a few megabytes. ToolPin Compress PDF shrinks bulky reports, scans, and slide decks locally so you can attach them to email or upload them on time. Nothing is sent to a server. The tool is free, has no watermark, needs no account, and typically handles files up to 250MB.",
+    intro: "Compress scan-heavy PDFs locally. The output contains JPEG images of pages. Keep the original if you need searchable text, working links, digital signatures or editable form fields.",
     howToSteps: [
-      "Open Compress PDF on toolpin.online and drop the oversized PDF.",
-      "Start compression. The browser rewrites the file locally—nothing is uploaded.",
-      "Compare the new size with the original. If a portal still rejects it, compress once more or drop unused pages first.",
-      "Download the smaller PDF and open a few pages to confirm text and scans still look acceptable.",
+      "Keep your original. This tool turns each page into an image, so selectable text and interactive fields are lost.",
+      "Choose a scan-heavy PDF and try the default 75% quality first.",
+      "Download the result. Compare byte size, page count and fine print at 200% zoom.",
+      "If necessary, retry from the original at a lower quality. Keep the original if the result is larger.",
     ],
     benefits: [
       "Compression runs in the browser so statements and reports never leave your device",
@@ -199,23 +198,11 @@ ToolPin Split PDF is free and has no signup. Close the tab when you are finished
       "Reduce a slide-export PDF so it can travel through a company mail gateway",
       "Compress a property-document scan for a housing-society WhatsApp group",
     ],
-    guide: `Email gateways and government portals do not care that your scan is “high quality.” They care that the attachment is 4.8MB, not 26MB. ToolPin Compress PDF exists for that mismatch. You drop a bulky PDF in the browser, wait while the tab rewrites it, and download a smaller file. The original never leaves your device. There is no signup, no watermark, and a typical 250MB ceiling.
-
-Compression is not merge, split, or convert. It aims to keep the same pages and the same reading order while throwing away bulk you do not need: oversized embedded images, redundant streams, and scan resolution far above what a screen or a cheap laser printer will show. Text-heavy PDFs that were born digital (exported from Word or LaTeX) often shrink only a little, because they were already compact. The wins are almost always in scanned papers, photographed whiteboards, and slide decks exported with full-resolution photos on every slide.
-
-Know the destination before you chase the smallest possible file. A 2MB court upload field is less forgiving than a 25MB university LMS. Compress until you are under the cap, then stop. A second or third pass can help when the first pass still leaves fat images, but each pass can soften photographs. Open a page with small print and a page with a photo after you download. If a signature looks muddy or a table’s rules vanish, you went too far—keep the previous version.
-
-If the PDF is large because it contains pages you do not need, compression is the wrong first step. Delete blank backs, duplicate scans, and unused annexures, then compress what remains. Ten discarded pages save more than a heroic compress of pages nobody will read. If you only need three pages from a 90-page scan, extract those three and compress the extract. Do not compress the whole book “just in case.”
-
-Local processing means your device does the work. A 200MB scan of a bound register will make the tab work hard. Close other heavy tabs, keep the laptop plugged in, and be patient. If the browser runs out of memory, split the scan into two ranges, compress each half, then merge the halves. That path is slower to describe than “one click,” but it finishes on machines that cannot hold the whole file in RAM at once.
-
-Scans from phone apps are a common culprit. A 12-megapixel photo of each A4 page, wrapped in a PDF, is a 40MB “document” that looks no sharper in Gmail than an 8MB version. Compress those. Conversely, do not expect miracles from a PDF that is already 400KB of selectable text. If a portal still rejects a small text PDF, the problem is usually format or password protection, not size.
-
-ToolPin does not keep your file and does not add a logo to the cover. Download the result, rename it with the purpose (\`affidavit-compressed.pdf\`), and keep the original until the portal shows a green tick. If the upload fails for reasons other than size, you still have the uncompressed master. Compression is free to repeat on toolpin.online whenever the next form announces a new megabyte cap.`,
+    guide: "Start with the destination. If the recipient needs to search, copy text, follow links, verify a digital signature or fill in a form, keep the original. For a document you created, try reducing large photos in the source and exporting a fresh PDF.\n\nFor a scan, test one representative page first. Pick a page with a faint stamp, a small date or thin table lines. The compressor renders each page in the browser and embeds the result as a JPEG. Lower quality can save bytes at the cost of fine detail. A short text document may actually grow when converted into page images.\n\nSuppose your six-page scan is 3,200,000 bytes and the upload requires fewer than 2,000,000 bytes. You need to remove at least 1,200,001 bytes. A quality setting of 75% controls rendering and encoding. It does not predict a 25% reduction. Compare the downloaded file size directly.\n\nBefore uploading, count the pages and read the same small date in both versions at 200% zoom. If two digits have blurred together, start again from the source at higher quality. If the file is still too large, remove only pages the recipient does not need or rescan with less empty margin. Avoid recompressing a JPEG-based copy.",
     tips: [
       "Delete or extract unused pages before compressing—fewer pages beat a harsher crush of a full scan.",
       "Stop when you are under the portal cap; extra passes can soften signatures and photos.",
-      "Text-only exports shrink little; photo scans and slide decks shrink a lot.",
+      "Text-only exports can grow. Check the actual download size.",
       "If a huge file stalls the tab, split, compress each part, then merge the parts.",
     ],
     faq: [
@@ -227,12 +214,12 @@ ToolPin does not keep your file and does not add a logo to the cover. Download t
       {
         question: "How small will my PDF become?",
         answer:
-          "It depends on the contents. Scanned photos and slide decks often drop sharply. Born-digital text PDFs may shrink only a little because they are already compact.",
+          "It depends on the contents. Scanned photos and slide decks often drop sharply. Text-heavy PDFs may become larger when rendered as images.",
       },
       {
         question: "Is the compressed file watermarked?",
         answer:
-          "No. ToolPin never stamps a watermark. You download a smaller PDF of the same pages, not a branded preview.",
+          "No. ToolPin never stamps a watermark. The output contains an image of each page.",
       },
       {
         question: "What file size can I compress?",
@@ -242,7 +229,7 @@ ToolPin does not keep your file and does not add a logo to the cover. Download t
       {
         question: "Will text stay selectable after compression?",
         answer:
-          "If the original had a text layer, compression aims to keep it. Image-only scans stay image-only; this tool does not run OCR.",
+          "No. The compressor renders pages as JPEG images and does not run OCR. Keep the original for text selection, search and accessibility.",
       },
       {
         question: "Do I need an account to compress PDFs?",
