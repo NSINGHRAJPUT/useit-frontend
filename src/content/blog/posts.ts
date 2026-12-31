@@ -247,6 +247,14 @@ Browser re-encode often drops EXIF, including GPS. That is usually a gift for pu
 
 You can save the result directly without signing in, and the output carries no ToolPin branding. Individual files can be large (typical cap around 250 MB), but a 50-megapixel JPEG will still tax a phone tab because the whole bitmap sits in RAM. Use a laptop for huge files, or resize first.
 
+## A two-export test for a 720-pixel article column
+
+Choose a photo with both smooth sky and small lettering. Save a 1440-pixel-wide master for a 720 CSS pixel column on a 2× display. Keep the original aspect ratio. Export a JPEG and a WebP separately from that master, so one format does not inherit the other’s compression artefacts.
+
+Place each in the same column. At normal reading size, check whether you can still read the smallest sign. Then zoom in and look for bands in the sky or a pale outline around dark letters. Discard any version that fails the reading test, even if it is smaller.
+
+For example, suppose the JPEG is 186,000 bytes and the WebP is 142,000 bytes. The difference is 44,000 bytes per image, or about 24% of the JPEG. Across eight similarly sized photos that would save 352,000 bytes on a first visit. These are example sizes. Repeat the comparison with your own downloads, especially for screenshots where sharp text may favour PNG.
+
 ## A short checklist before you hit upload
 
 Confirm the destination format. Confirm the max bytes and, if stated, the max pixels. Resize. Compress once. Open the result at the size it will display, not only in a file-manager thumbnail. Keep the original until the portal shows a green tick. If the upload fails for a reason other than size, you still have the master.
@@ -283,7 +291,7 @@ That is the whole craft. Smaller photos are a workflow, not a miracle button. To
     ],
     status: "published",
     publishedAt: "2026-02-11T09:00:00.000Z",
-    updatedAt: "2026-02-11T09:00:00.000Z",
+    updatedAt: "2026-12-31T00:00:00.000Z",
   },
   {
     title: "How to Merge and Split PDFs Without Installing Acrobat",
